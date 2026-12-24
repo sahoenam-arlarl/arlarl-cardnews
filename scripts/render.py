@@ -1,7 +1,7 @@
 """Usage: render.py cards.json OUTDIR  -> card1.jpg..cardN.jpg + caption.txt (1080x1350)."""
 import json, sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H, M = 1080, 1350, 90
 BG, FG, ACC, SUB = (20, 17, 15), (244, 237, 226), (214, 158, 74), (150, 138, 122)
@@ -23,7 +23,7 @@ def wrap(draw, text, f, width):
         lines.append(line)
     return lines
 
-def card(data, n, total, out):
+def card(data, n, total, out, base):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.text((M, 80), "알콜을 알려드림", font=font(32, "Bold"), fill=ACC)
@@ -33,9 +33,22 @@ def card(data, n, total, out):
     body = wrap(d, data["body"], body_f, W - 2 * M)
     th, bh = title_f.size + 26, body_f.size + 28
     height = len(title) * th + 90 + len(body) * bh
-    if height > H - 360:
-        sys.exit(f"card {n}: text too long")
-    y = (H - height) // 2
+    top, bottom = 150, H - 140
+    if data.get("image"):  # photo on top, text underneath; path is relative to cards.json
+        ph = min(720, bottom - top - height - 60)
+        if ph < 360:
+            sys.exit(f"card {n}: text too long for a photo card")
+        photo = ImageOps.exif_transpose(Image.open(base / data["image"])).convert("RGBA")
+        # contain, not crop: bottles and logos must stay whole
+        photo = ImageOps.contain(photo, (W - 2 * M, ph), Image.LANCZOS)
+        img.paste(photo, ((W - photo.width) // 2, top + (ph - photo.height) // 2), photo)
+        if data.get("credit"):
+            d.text((W - M, top + ph + 8), data["credit"], font=font(24), fill=SUB, anchor="ra")
+        y = top + ph + 60
+    else:
+        if height > bottom - top - 70:
+            sys.exit(f"card {n}: text too long")
+        y = (H - height) // 2
     for line in title:
         d.text((M, y), line, font=title_f, fill=FG); y += th
     d.rectangle((M, y + 24, M + 110, y + 32), fill=ACC); y += 90
@@ -44,8 +57,9 @@ def card(data, n, total, out):
     d.text((M, H - 100), "지나친 음주는 건강을 해칩니다", font=font(28), fill=SUB)
     img.save(out, "JPEG", quality=92)
 
-spec, outdir = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
+src = Path(sys.argv[1])
+spec, outdir = json.loads(src.read_text()), Path(sys.argv[2])
 outdir.mkdir(parents=True, exist_ok=True)
 for i, c in enumerate(spec["cards"], 1):
-    card(c, i, len(spec["cards"]), outdir / f"card{i}.jpg")
+    card(c, i, len(spec["cards"]), outdir / f"card{i}.jpg", src.parent)
 (outdir / "caption.txt").write_text(spec["caption"])
