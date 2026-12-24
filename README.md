@@ -18,3 +18,9 @@ Daily fully automatic card news. The owner approved publishing without review on
 ## Mart deal posts (10:00)
 The owner approved automatic publishing on 2026-12-24. Folder: `posts/<YYYY-MM-DD>-deals/`, 2-10 cards, `meta.category` "마트행사". Record each event in `data/deals_seen.csv` (date,store,title,period,source) and do not repeat it.
 Show period, branch, price and card/member conditions only as confirmed in an opened source that is still current; end with "매장별 재고와 가격은 다를 수 있음".
+
+## Mart deal sources
+Search articles, official flyers/homepages and price-tag collections, not news only.
+- Costco liquor (price tags with end dates, one branch): https://costpick.co.kr/store-deals/category/liquor
+- Costco cross-check: https://www.cocoholic.com/categories/13
+State the branch and the check date on the card. Leave out any item whose price differs between sources or whose end date is missing or passed.
