@@ -54,7 +54,9 @@ def card(data, n, total, out, base):
     d.rectangle((M, y + 24, M + 110, y + 32), fill=ACC); y += 90
     for line in body:
         d.text((M, y), line, font=body_f, fill=FG); y += bh
-    d.text((M, H - 100), "지나친 음주는 건강을 해칩니다", font=font(28), fill=SUB)
+    warning = "경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다."
+    for k, line in enumerate(wrap(d, warning, font(22), W - 2 * M)):
+        d.text((M, H - 112 + k * 32), line, font=font(22), fill=SUB)
     img.save(out, "JPEG", quality=92)
 
 src = Path(sys.argv[1])
