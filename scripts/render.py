@@ -26,7 +26,7 @@ def wrap(draw, text, f, width):
 def card(data, n, total, out, base):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.text((M, 80), "알콜을 알려드림", font=font(32, "Bold"), fill=ACC)
+    d.text((M, 80), "알알 - 알콜을 알려드림  @Arlarl_kor", font=font(32, "Bold"), fill=ACC)
     d.text((W - M, 80), f"{n}/{total}", font=font(32), fill=SUB, anchor="ra")
     title_f, body_f = font(76 if n == 1 else 60, "Bold"), font(42)
     title = wrap(d, data["title"], title_f, W - 2 * M)
