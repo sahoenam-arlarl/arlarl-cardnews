@@ -1,0 +1,51 @@
+"""Usage: render.py cards.json OUTDIR  -> card1.jpg..cardN.jpg + caption.txt (1080x1350)."""
+import json, sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+W, H, M = 1080, 1350, 90
+BG, FG, ACC, SUB = (20, 17, 15), (244, 237, 226), (214, 158, 74), (150, 138, 122)
+FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
+
+def font(size, weight="Regular"):
+    return ImageFont.truetype(FONT.format(weight), size, index=1)  # index 1 = Korean
+
+def wrap(draw, text, f, width):
+    lines = []
+    for para in text.split("\n"):
+        line = ""
+        for word in para.split(" "):
+            trial = f"{line} {word}".strip()
+            if line and draw.textlength(trial, font=f) > width:
+                lines.append(line); line = word
+            else:
+                line = trial
+        lines.append(line)
+    return lines
+
+def card(data, n, total, out):
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    d.text((M, 80), "알콜을 알려드림", font=font(32, "Bold"), fill=ACC)
+    d.text((W - M, 80), f"{n}/{total}", font=font(32), fill=SUB, anchor="ra")
+    title_f, body_f = font(76 if n == 1 else 60, "Bold"), font(42)
+    title = wrap(d, data["title"], title_f, W - 2 * M)
+    body = wrap(d, data["body"], body_f, W - 2 * M)
+    th, bh = title_f.size + 26, body_f.size + 28
+    height = len(title) * th + 90 + len(body) * bh
+    if height > H - 360:
+        sys.exit(f"card {n}: text too long")
+    y = (H - height) // 2
+    for line in title:
+        d.text((M, y), line, font=title_f, fill=FG); y += th
+    d.rectangle((M, y + 24, M + 110, y + 32), fill=ACC); y += 90
+    for line in body:
+        d.text((M, y), line, font=body_f, fill=FG); y += bh
+    d.text((M, H - 100), "지나친 음주는 건강을 해칩니다", font=font(28), fill=SUB)
+    img.save(out, "JPEG", quality=92)
+
+spec, outdir = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
+outdir.mkdir(parents=True, exist_ok=True)
+for i, c in enumerate(spec["cards"], 1):
+    card(c, i, len(spec["cards"]), outdir / f"card{i}.jpg")
+(outdir / "caption.txt").write_text(spec["caption"])
