@@ -24,3 +24,4 @@ Search articles, official flyers/homepages and price-tag collections, not news o
 - Costco liquor (price tags with end dates, one branch): https://costpick.co.kr/store-deals/category/liquor
 - Costco cross-check: https://www.cocoholic.com/categories/13
 State the branch and the check date on the card. Leave out any item whose price differs between sources or whose end date is missing or passed.
+Mart deal item cards use `"items": [{"image","name","price","note","credit"}]` (max 3 per card): the bottle photo sits beside the text. Every listed item must have a photo of that exact product and age statement; never substitute another edition. Leave out items without one, and if fewer than 2 cards remain, publish nothing.
