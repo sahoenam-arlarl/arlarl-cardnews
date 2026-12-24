@@ -1,5 +1,6 @@
 """Publish every posts/<date>/ folder that has caption.txt and no posted.json."""
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 IG = "17841463083792290"
@@ -26,7 +27,11 @@ def wait(container):
         time.sleep(10)
     sys.exit(f"container {container}: timeout")
 
+TODAY = datetime.now(timezone(timedelta(hours=9))).date().isoformat()  # KST
+
 for folder in sorted(Path("posts").glob("*")):
+    if not folder.name.startswith(TODAY):
+        continue  # never publish a stale, failed draft days later
     caption, done = folder / "caption.txt", folder / "posted.json"
     if not caption.exists() or done.exists():
         continue
@@ -41,3 +46,20 @@ for folder in sorted(Path("posts").glob("*")):
     media = call(f"{IG}/media_publish", creation_id=parent)
     done.write_text(json.dumps(media))
     print("published", folder, media)
+
+# data/history.csv: one row per published post, rebuilt from posts/
+rows = []
+for done in sorted(Path("posts").glob("*/posted.json")):
+    posted = json.loads(done.read_text())
+    if "permalink" not in posted:
+        posted["permalink"] = call(f"{posted['id']}?fields=permalink").get("permalink", "")
+        done.write_text(json.dumps(posted))
+    spec = done.parent / "cards.json"
+    meta = json.loads(spec.read_text()).get("meta", {}) if spec.exists() else {}
+    rows.append([done.parent.name, meta.get("title", ""), meta.get("brand", ""), meta.get("category", ""),
+                 " ".join(meta.get("sources", [])), posted["id"], posted["permalink"]])
+Path("data").mkdir(exist_ok=True)
+with open("data/history.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["date", "title", "brand", "category", "sources", "media_id", "permalink"])
+    w.writerows(rows)

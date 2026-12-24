@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["posts/**/caption.txt"]
+    paths: ["posts/**/caption.txt", "scripts/publish.py"]
 permissions:
   contents: write
 concurrency: publish
@@ -21,4 +21,5 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add posts
+          if [ -d data ]; then git add data; fi
           git diff --cached --quiet || (git commit -m "Record published post" && git pull --rebase && git push)
