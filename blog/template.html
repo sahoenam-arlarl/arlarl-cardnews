@@ -16,7 +16,7 @@ button,select,textarea{font:inherit;color:inherit}
 button{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--go);color:var(--on);font-weight:700;cursor:pointer}
 button.b{background:none;color:var(--go);border:2px solid var(--go)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pick{margin-bottom:12px}.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #msg{min-height:28px;margin:8px 0;font-size:15px;color:var(--mut)}
 label{display:block;font-weight:700;margin-top:4px}
 textarea,select{width:100%;background:var(--bg);border:1px solid var(--mut);border-radius:8px;padding:10px;font-size:16px;min-height:44px}
@@ -59,6 +59,6 @@ $('cb').onclick=()=>copy(plain(),html('copy'),'본문을 복사했습니다. 네
 $('cn').onclick=()=>copy(plain(),html('text'),'이미지 없이 본문을 복사했습니다.');
 $('n').oninput=()=>{put('n'+p.id,$('n').value);draw()};
 $('ad').onchange=()=>{put('ad'+p.id,$('ad').checked?'1':'0');draw()};
-if(P.length>1){$('pick').hidden=false;$('pick').innerHTML=P.map((x,i)=>`<option value="${i}">${E(x.id+' '+x.title)}</option>`).join('');$('pick').onchange=e=>{p=P[e.target.value];load()}}
+if(P.length>1){$('pick').hidden=false;$('pick').innerHTML=P.map((x,i)=>`<option value="${i}">${E(x.title+' ('+x.id.slice(5,10)+')')}</option>`).join('');$('pick').onchange=e=>{p=P[e.target.value];load()}}
 load();
 }</script></body></html>

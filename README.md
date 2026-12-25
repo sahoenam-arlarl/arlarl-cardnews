@@ -38,5 +38,5 @@ Three posts, allowed in addition to the daily news and mart posts. Folders: `pos
 ## Naver blog posts
 The owner pastes and publishes on Naver personally. Never log in to, fill in or post to Naver from an automated run.
 1. Write `blog/<post folder name>/post.json` like `blog/2026-12-25/post.json`: rewritten as an article, only facts from the opened sources, no invented tasting experience, full warning sentence, sources and date.
-2. `python3 scripts/build_blog.py <out>/index.html` (newest 7 posts), check it, then update artifact 96175a08-db8c-4ede-b21a-3c0aac952982 with it.
+2. `python3 scripts/build_blog.py <out>/index.html` (newest 10 posts), check it, then update artifact 96175a08-db8c-4ede-b21a-3c0aac952982 with it.
 3. Last, set `blog/ready.json` (id, title, page) and push to main. That push sends the Telegram notice, so change it once per post.

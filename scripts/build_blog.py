@@ -6,7 +6,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/sahoenam-arlarl/arlarl-cardnews/main/"
 posts = []
-for f in sorted(ROOT.glob("blog/*/post.json"), reverse=True)[:7]:
+for f in sorted(ROOT.glob("blog/*/post.json"), reverse=True)[:10]:
     post = json.loads(f.read_text(encoding="utf-8"))
     for b in post["blocks"]:
         if "img" in b:
