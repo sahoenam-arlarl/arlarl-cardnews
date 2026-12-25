@@ -55,6 +55,8 @@
   "title": "스카치 위스키 브랜드 판매량 TOP5 (2025)",
   "brand": "The Spirits Business",
   "category": "순위",
-  "sources": "https://www.thespiritsbusiness.com/2026/06/top-10-biggest-selling-scotch-brand-champions-2/"
+  "sources": [
+   "https://www.thespiritsbusiness.com/2026/06/top-10-biggest-selling-scotch-brand-champions-2/"
+  ]
  }
 }
