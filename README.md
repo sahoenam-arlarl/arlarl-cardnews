@@ -40,3 +40,8 @@ The owner pastes and publishes on Naver personally. Never log in to, fill in or 
 1. Write `blog/<post folder name>/post.json` like `blog/2026-12-25/post.json`: rewritten as an article, only facts from the opened sources, no invented tasting experience, full warning sentence, sources and date.
 2. `python3 scripts/build_blog.py <out>/index.html` (newest 10 posts), check it, then update artifact 96175a08-db8c-4ede-b21a-3c0aac952982 with it.
 3. Last, set `blog/ready.json` (id, title, page) and push to main. That push sends the Telegram notice, so change it once per post.
+
+## Data posts (09:00)
+The owner approved one automatic data post a day at 09:00 on 2026-12-25, in addition to the other slots. Folder: `posts/<KST date>-data/`, meta.category "데이터", 4-6 cards.
+- First use up `queue/` in name order: copy the folder's `cards.json` and `img/`, render, publish, then delete that queue folder in the same commit.
+- When `queue/` is empty, find a newly published Korean liquor-market figure for 2026 or later (retailer sales, import statistics, surveys). State publisher, period and basis; say it is not a national ranking when it covers one company. Never estimate, and do not repeat a figure already in `data/history.csv`. Nothing new and confirmed: publish nothing and say so.
