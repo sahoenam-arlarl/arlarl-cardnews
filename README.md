@@ -25,3 +25,12 @@ Search articles, official flyers/homepages and price-tag collections, not news o
 - Costco cross-check: https://www.cocoholic.com/categories/13
 State the branch and the check date on the card. Leave out any item whose price differs between sources or whose end date is missing or passed.
 Mart deal item cards use `"items": [{"image","name","price","note","credit"}]` (max 3 per card): the bottle photo sits beside the text. Every listed item must have a photo of that exact product and age statement; never substitute another edition. Leave out items without one, and if fewer than 2 cards remain, publish nothing.
+
+## Monthly ranking posts (last Friday of the month)
+Three posts, allowed in addition to the daily news and mart posts. Folders: `posts/<KST date>-rank-bottle` (whisky bottles/products), `-rank-brand` (whisky brands), `-rank-all` (all liquor).
+- Use only a ranking someone has published, opened at its source. Never build or estimate one from separate articles.
+- State publisher, period covered and basis on the cover and in the caption. Call it 판매량 (volume) or 매출 (value) exactly as the source does.
+- Monthly figures mostly do not exist: use the newest published ranking (Korean retailer or industry data first, then global annual reports) and label its period. Do not post a ranking already recorded in data/history.csv; if nothing new, publish nothing and say so.
+- Show up to the top 5 with `items` cards (max 3 per card; `price` holds the figure or share). meta.category "순위".
+- Every ranked entry needs a photo of that exact bottle or brand: official brand or press pages, or Wikimedia Commons, with credit. If one is missing, publish nothing and ask the owner for that photo. Do not get around blocked sites.
+- Caption: max 5 hashtags and the full warning sentence.
