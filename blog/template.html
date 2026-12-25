@@ -16,7 +16,7 @@ button,select,textarea{font:inherit;color:inherit}
 button{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--go);color:var(--on);font-weight:700;cursor:pointer}
 button.b{background:none;color:var(--go);border:2px solid var(--go)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#pick{margin-bottom:12px}.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pick{margin-bottom:18px}#pick p{margin:0 0 6px;font-weight:700}#pick button{display:block;text-align:left;font-weight:400;line-height:1.45;padding:10px 12px;margin-bottom:6px;background:none;color:var(--ink);border:1px solid var(--line)}#pick button[aria-pressed=true]{border:2px solid var(--go);font-weight:700}.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #msg{min-height:28px;margin:8px 0;font-size:15px;color:var(--mut)}
 label{display:block;font-weight:700;margin-top:4px}
 textarea,select{width:100%;background:var(--bg);border:1px solid var(--mut);border-radius:8px;padding:10px;font-size:16px;min-height:44px}
@@ -27,7 +27,7 @@ article .s{font-size:14px;color:var(--mut)}
 </style></head><body>
 <header><p>네이버 블로그에 올릴 글</p><h1 id="t"></h1></header>
 <main>
-<select id="pick" aria-label="글 선택" hidden></select>
+<nav id="pick" aria-label="글 선택" hidden></nav>
 <div class="act"><button id="ct">제목 복사</button><button id="cb">본문 복사</button></div>
 <p id="msg" role="status">제목을 먼저 복사해 붙여넣고, 돌아와서 본문을 복사하세요.</p>
 <label for="n">알알의 한마디 (선택)</label>
@@ -59,6 +59,8 @@ $('cb').onclick=()=>copy(plain(),html('copy'),'본문을 복사했습니다. 네
 $('cn').onclick=()=>copy(plain(),html('text'),'이미지 없이 본문을 복사했습니다.');
 $('n').oninput=()=>{put('n'+p.id,$('n').value);draw()};
 $('ad').onchange=()=>{put('ad'+p.id,$('ad').checked?'1':'0');draw()};
-if(P.length>1){$('pick').hidden=false;$('pick').innerHTML=P.map((x,i)=>`<option value="${i}">${E(x.title+' ('+x.id.slice(5,10)+')')}</option>`).join('');$('pick').onchange=e=>{p=P[e.target.value];load()}}
+if(P.length>1){const k=$('pick');k.hidden=false;
+ k.innerHTML=`<p>준비된 글 ${P.length}편, 올릴 글을 누르세요</p>`+P.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}">${E(x.title)} (${E(x.id.slice(5,10))})</button>`).join('');
+ k.onclick=e=>{const b=e.target.closest('button');if(!b)return;p=P[b.dataset.i];k.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));load();$('msg').textContent='제목을 먼저 복사해 붙여넣고, 돌아와서 본문을 복사하세요.';$('ct').scrollIntoView({block:'center'})}}
 load();
 }</script></body></html>
