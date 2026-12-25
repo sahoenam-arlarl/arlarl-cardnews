@@ -34,3 +34,9 @@ Three posts, allowed in addition to the daily news and mart posts. Folders: `pos
 - Show up to the top 5 with `items` cards (max 3 per card; `price` holds the figure or share). meta.category "순위".
 - Every ranked entry needs a photo of that exact bottle or brand: official brand or press pages, or Wikimedia Commons, with credit. If one is missing, publish nothing and ask the owner for that photo. Do not get around blocked sites.
 - Caption: max 5 hashtags and the full warning sentence.
+
+## Naver blog posts
+The owner pastes and publishes on Naver personally. Never log in to, fill in or post to Naver from an automated run.
+1. Write `blog/<post folder name>/post.json` like `blog/2026-12-25/post.json`: rewritten as an article, only facts from the opened sources, no invented tasting experience, full warning sentence, sources and date.
+2. `python3 scripts/build_blog.py <out>/index.html` (newest 7 posts), check it, then update artifact 96175a08-db8c-4ede-b21a-3c0aac952982 with it.
+3. Last, set `blog/ready.json` (id, title, page) and push to main. That push sends the Telegram notice, so change it once per post.
