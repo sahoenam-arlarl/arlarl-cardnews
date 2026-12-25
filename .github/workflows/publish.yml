@@ -12,9 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/publish.py
+      - id: publish
+        run: python3 scripts/publish.py
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      # posted.json files not committed yet = posts published by this run
+      - name: List new posts
+        id: new
+        if: always()
+        continue-on-error: true
+        run: echo "posted=$(git ls-files --others 'posts/*/posted.json' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       - name: Record what was published
         if: always()
         run: |
@@ -23,3 +30,15 @@ jobs:
           git add posts
           if [ -d data ]; then git add data; fi
           git diff --cached --quiet || (git commit -m "Record published post" && git pull --rebase && git push)
+      # Last, and allowed to fail: a Telegram problem never affects publishing
+      - name: Telegram notification
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/notify.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          POSTED: ${{ steps.new.outputs.posted }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
