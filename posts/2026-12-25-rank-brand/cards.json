@@ -1,0 +1,60 @@
+{
+ "cards": [
+  {
+   "title": "세계에서 많이 팔린 스카치 위스키 브랜드 TOP 5",
+   "body": "The Spirits Business 발표\n2025년 연간 판매량 기준\n(1상자 = 9리터)"
+  },
+  {
+   "title": "스카치 브랜드 1~3위",
+   "items": [
+    {
+     "image": "img/blue.png",
+     "name": "1위 조니워커",
+     "price": "2,030만 상자",
+     "note": "전년 대비 -6.0%",
+     "credit": "사진: 데일리샷"
+    },
+    {
+     "image": "img/b21.png",
+     "name": "2위 발렌타인",
+     "price": "910만 상자",
+     "note": "전년 대비 -3.2%",
+     "credit": "사진: 데일리샷"
+    },
+    {
+     "image": "img/chivas.png",
+     "name": "3위 시바스 리갈",
+     "price": "470만 상자",
+     "note": "전년 대비 -1.5%",
+     "credit": "사진: Keeezawa / Wikimedia Commons, CC BY-SA 4.0"
+    }
+   ]
+  },
+  {
+   "title": "스카치 브랜드 4~5위",
+   "items": [
+    {
+     "image": "img/bw.png",
+     "name": "4위 블랙 앤 화이트",
+     "price": "340만 상자",
+     "note": "전년 대비 +14.0%",
+     "credit": "사진: Pinakpani / Wikimedia Commons, CC BY-SA 4.0"
+    },
+    {
+     "image": "img/dewars.png",
+     "name": "5위 듀어스",
+     "price": "320만 상자",
+     "note": "전년 대비 -2.4%",
+     "credit": "사진: Bacardi"
+    }
+   ]
+  }
+ ],
+ "caption": "[12월 랭킹 · 위스키 브랜드]\n2025년 세계에서 가장 많이 팔린 스카치 위스키 브랜드 TOP 5\n1 조니워커 2,030만 상자\n2 발렌타인 910만\n3 시바스 리갈 470만\n4 블랙 앤 화이트 340만\n5 듀어스 320만\n\n기준: The Spirits Business, 2025년 판매량(9리터 상자). 매출액이 아닌 판매량입니다.\n\n#위스키 #스카치위스키 #조니워커 #발렌타인 #알알\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.",
+ "meta": {
+  "title": "스카치 위스키 브랜드 판매량 TOP5 (2025)",
+  "brand": "The Spirits Business",
+  "category": "순위",
+  "sources": "https://www.thespiritsbusiness.com/2026/06/top-10-biggest-selling-scotch-brand-champions-2/"
+ }
+}

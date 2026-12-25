@@ -1,0 +1,60 @@
+{
+ "cards": [
+  {
+   "title": "선물용 위스키 판매 순위 TOP 5",
+   "body": "데일리샷 판매 데이터 기준\n2025년 12월 1일 ~ 2026년 2월 16일\n(연말·설 선물 시즌)\n8만 원 이상 위스키 · 해외직구·면세점 제외"
+  },
+  {
+   "title": "선물 위스키 1~3위",
+   "items": [
+    {
+     "image": "img/balv.png",
+     "name": "발베니 더블우드 12년",
+     "price": "1위",
+     "note": "싱글몰트",
+     "credit": "사진: Ras / Wikimedia Commons, CC BY-SA 3.0"
+    },
+    {
+     "image": "img/royal.png",
+     "name": "로얄살루트 21년",
+     "price": "2위",
+     "note": "블렌디드",
+     "credit": "사진: Wikimedia Commons, CC0"
+    },
+    {
+     "image": "img/blue.png",
+     "name": "조니워커 블루 라벨",
+     "price": "3위",
+     "note": "블렌디드",
+     "credit": "사진: 데일리샷"
+    }
+   ]
+  },
+  {
+   "title": "선물 위스키 4~5위",
+   "items": [
+    {
+     "image": "img/hibiki.png",
+     "name": "히비키 하모니",
+     "price": "4위",
+     "note": "재패니즈 블렌디드",
+     "credit": "사진: House of Suntory"
+    },
+    {
+     "image": "img/b21.png",
+     "name": "발렌타인 21년",
+     "price": "5위",
+     "note": "블렌디드",
+     "credit": "사진: 데일리샷"
+    }
+   ]
+  }
+ ],
+ "caption": "[12월 랭킹 · 위스키 병]\n지난 연말·설 선물 시즌에 많이 팔린 위스키 TOP 5\n1 발베니 더블우드 12년\n2 로얄살루트 21년\n3 조니워커 블루\n4 히비키 하모니\n5 발렌타인 21년\n\n기준: 데일리샷 판매 순위(2025.12.1~2026.2.16, 8만 원 이상 위스키, 해외직구·면세점 제외)\n\n#위스키 #위스키선물 #위스키추천 #연말선물 #알알\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.",
+ "meta": {
+  "title": "선물용 위스키 판매 순위 TOP5 (데일리샷 2025.12~2026.2)",
+  "brand": "데일리샷",
+  "category": "순위",
+  "sources": "https://dailyshot.co/blog/whisky-gift-for-elders-top5-614c9ba4"
+ }
+}
