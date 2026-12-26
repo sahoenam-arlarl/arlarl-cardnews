@@ -16,7 +16,7 @@ Daily fully automatic card news. The owner approved publishing without review on
 - The caption carries the full warning sentence printed on the cards.
 
 ## Mart deal posts (10:00)
-The owner approved automatic publishing on 2026-12-24. Folder: `posts/<YYYY-MM-DD>-deals/`, 2-10 cards, `meta.category` "마트행사". Record each posted item in `data/deals_seen.csv` (date,store,title,period,source) and do not repeat that item. Items of an already covered event that were not posted yet are posted in a later mart post while still valid (owner, 2026-12-26); still at most one mart post a day.
+The owner approved automatic publishing on 2026-12-24. Folder: `posts/<YYYY-MM-DD>-deals/`, 2-10 cards, `meta.category` "마트행사". Record each posted item in `data/deals_seen.csv` (date,store,title,period,source) and do not repeat that item. Items of an already covered event that were not posted yet are posted in a later mart post while still valid (owner, 2026-12-26); still at most one mart post a day. Checked spare product photos are in `drafts/photos/` (see CREDITS.txt).
 Show period, branch, price and card/member conditions only as confirmed in an opened source that is still current; end with "매장별 재고와 가격은 다를 수 있음".
 
 ## Mart deal sources
