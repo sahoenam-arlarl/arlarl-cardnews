@@ -1,0 +1,22 @@
+# Uploads a 5-second PRIVATE test clip. Runs only by hand or when this file changes.
+name: youtube-test
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/youtube-test.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -loglevel error -f lavfi -i color=c=0x8a4b12:s=720x1280:r=30:d=5 -f lavfi -i sine=f=440:d=5 -af volume=0.1 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /tmp/test.mp4
+      - run: python3 scripts/upload_youtube.py /tmp/test.mp4 --title "연결 테스트" --privacy private
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
