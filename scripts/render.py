@@ -1,5 +1,5 @@
 """Usage: render.py cards.json OUTDIR  -> card1.jpg..cardN.jpg + caption.txt (1080x1350)."""
-import json, sys
+import json, sys, urllib.parse
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -9,7 +9,8 @@ BLACK = (20, 17, 15), (244, 237, 226), (214, 158, 74), (150, 138, 122)   # news 
 BROWN = (74, 44, 27), (250, 240, 226), (240, 184, 98), (205, 180, 156)   # prices
 NAVY = (18, 32, 66), (240, 243, 250), (232, 190, 110), (164, 178, 208)   # whisky pairing
 BEIGE = (236, 224, 202), (46, 33, 24), (140, 74, 24), (104, 86, 68)      # sales figures
-THEMES = {"마트행사": BROWN, "페어링": NAVY, "순위": BEIGE, "데이터": BEIGE}
+BURGUNDY = (72, 18, 32), (250, 238, 236), (236, 180, 130), (212, 168, 168)   # bars
+THEMES = {"바": BURGUNDY, "마트행사": BROWN, "페어링": NAVY, "순위": BEIGE, "데이터": BEIGE}
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
 
 def font(size, weight="Regular"):
@@ -67,9 +68,16 @@ def shop(img, d, data, base):
     note = "© OpenStreetMap contributors"
     d.rectangle((mx + mw - d.textlength(note, font=font(20)) - 20, my + mh - 36, mx + mw, my + mh), fill=(30, 30, 30))
     d.text((mx + mw - 10, my + mh - 32), note, font=font(20), fill=(255, 255, 255), anchor="ra")
+    if s.get("gmap"):  # search text (name + address) -> QR code that opens Google Maps
+        import qrcode
+        url = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(s["gmap"])
+        qr = qrcode.make(url, border=2).convert("RGB").resize((170, 170), Image.NEAREST)
+        d.rectangle((mx + 12, my + 12, mx + 194, my + 224), fill=(255, 255, 255))
+        img.paste(qr, (mx + 18, my + 14))
+        d.text((mx + 103, my + 186), "구글지도", font=font(26, "Bold"), fill=(20, 20, 20), anchor="ma")
     y, w = (545, w - 10) if photos else (650, W - 2 * M)
     for text, f, color, gap in ((data["title"], font(48, "Bold"), FG, 14), (s["point"], font(32), FG, 34 if photos else 14),
-                                ("위스키 콜키지", font(28, "Bold"), SUB, 6), (s["corkage"], font(46, "Bold"), ACC, 6),
+                                (s.get("label", "위스키 콜키지"), font(28, "Bold"), SUB, 6), (s["corkage"], font(46, "Bold"), ACC, 6),
                                 (s["corkage_note"], font(27), FG, 34 if photos else 14), (s["address"], font(27), SUB, 8), (s["hours"], font(27), SUB, 0)):
         for line in wrap(d, text, f, w):
             d.text((M, y), line, font=f, fill=color); y += f.size + 14

@@ -48,8 +48,18 @@ Region by weekday: Wed 서울 한강 이남, Thu 경기 북부 (고양 파주 �
 - Record restaurants in `data/pairing_shops.csv` (date,region,whisky,name,address,corkage,source). Do not reuse one within 8 weeks, and check its fee again when reusing.
 - Fewer than 3 confirmed restaurants: publish nothing and say so.
 
+## Bar posts (Mon and Tue 16:00)
+The owner approved automatic publishing on 2026-12-26. First post 2026-12-28. Folder: `posts/<KST date>-bar/`, meta.category "바", 5 cards, series name "알알 바 노트". meta.brand is the bar's name.
+- **Monday: one bar in Korea.** Cover, what kind of place it is, signature drink, `shop` card, visit info with sources and check date. **Tuesday: a bar or bartender story from abroad**, retold in our own words from at least one opened article (never copy or translate its sentences), also with a `shop` card.
+- Name, address and that it is still open need two sources that agree, one of them the bar's own site or listing or an article from the last 12 months. Hours, prices, reservation and corkage: only as confirmed, otherwise write "매장에 문의". A bar that cannot be confirmed is skipped for another one.
+- **Location on Google Maps is required** (owner). The `shop` card has the map from `mapimg.py` with the pin checked against the address, and `"gmap": "<name> <address>"`, which prints a QR code that opens Google Maps (`pip install --break-system-packages qrcode` first). The caption has the full address and "구글지도에서 '<name>' 검색". Do not screenshot Google Maps.
+- `shop` fields for bars: `"label"` replaces the heading "위스키 콜키지" (use "대표 한 잔"), `corkage` the drink, `corkage_note` its price or a short note; the rest as for pairing posts.
+- Photos: Korea Tourism Organization photos (as for pairing posts), press photos the bar or its PR released for media use, Wikimedia Commons or other freely licensed photos, and photos the bar or the owner of this account gave permission for (`photos/bars/<bar name>/`, with a note of who allowed it). Always with credit and licence. Never Google review photos, Google or Naver listing photos, blog, Instagram or news agency photos: a credit line is not permission. No usable photo: text cards and the wide map.
+- Do not claim to have visited. No ranking words such as 최고 unless a source is named. Do not repeat a bar within a year: check `data/bars.csv` (date,country,name,address,source) and `data/history.csv`, then add the bar.
+- Nothing confirmed: publish nothing and say so.
+
 ## Card colors
-`render.py` picks the color from meta.category (owner request, 2026-12-26): 마트행사 brown, 페어링 navy, 순위 and 데이터 beige, everything else black. Always use exactly these category names.
+`render.py` picks the color from meta.category (owner request, 2026-12-26): 마트행사 brown, 페어링 navy, 바 burgundy, 순위 and 데이터 beige, everything else black. Always use exactly these category names.
 
 ## Naver blog posts
 The owner pastes and publishes on Naver personally. Never log in to, fill in or post to Naver from an automated run.
