@@ -4,7 +4,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H, M = 1080, 1350, 90
-BG, FG, ACC, SUB = (20, 17, 15), (244, 237, 226), (214, 158, 74), (150, 138, 122)
+# Card colors by meta.category: background, text, accent, small text
+BLACK = (20, 17, 15), (244, 237, 226), (214, 158, 74), (150, 138, 122)   # news and anything else
+BROWN = (74, 44, 27), (250, 240, 226), (240, 184, 98), (205, 180, 156)   # prices
+NAVY = (18, 32, 66), (240, 243, 250), (232, 190, 110), (164, 178, 208)   # whisky pairing
+BEIGE = (236, 224, 202), (46, 33, 24), (140, 74, 24), (104, 86, 68)      # sales figures
+THEMES = {"마트행사": BROWN, "페어링": NAVY, "순위": BEIGE, "데이터": BEIGE}
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
 
 def font(size, weight="Regular"):
@@ -45,11 +50,41 @@ def rows(img, d, data, base):
         if it.get("credit"):
             d.text((M, y + rh - 18), it["credit"], font=font(18), fill=SUB)
 
+def shop(img, d, data, base):
+    """Restaurant card: shop and food photo on top, corkage and address beside a map."""
+    s, w = data["shop"], (W - 2 * M - 20) // 2
+    photos = "store" in s
+    if photos:
+        for k, key in enumerate(("store", "food")):  # contain, never crop: tourism photos may not be altered
+            photo = ImageOps.exif_transpose(Image.open(base / s[key]["image"])).convert("RGB")
+            photo = ImageOps.contain(photo, (w, 340), Image.LANCZOS)
+            img.paste(photo, (M + k * (w + 20) + (w - photo.width) // 2, 150 + (340 - photo.height) // 2))
+        d.text((W - M, 498), s["credit"], font=font(22), fill=SUB, anchor="ra")
+    # no usable photo: the map takes the full width instead
+    mx, my, mw, mh = (M + w + 20, 560, w, 610) if photos else (M, 150, W - 2 * M, 480)
+    m = ImageOps.fit(Image.open(base / s["map"]).convert("RGB"), (mw, mh), Image.LANCZOS)
+    img.paste(m, (mx, my))
+    note = "© OpenStreetMap contributors"
+    d.rectangle((mx + mw - d.textlength(note, font=font(20)) - 20, my + mh - 36, mx + mw, my + mh), fill=(30, 30, 30))
+    d.text((mx + mw - 10, my + mh - 32), note, font=font(20), fill=(255, 255, 255), anchor="ra")
+    y, w = (545, w - 10) if photos else (650, W - 2 * M)
+    for text, f, color, gap in ((data["title"], font(48, "Bold"), FG, 14), (s["point"], font(32), FG, 34 if photos else 14),
+                                ("위스키 콜키지", font(28, "Bold"), SUB, 6), (s["corkage"], font(46, "Bold"), ACC, 6),
+                                (s["corkage_note"], font(27), FG, 34 if photos else 14), (s["address"], font(27), SUB, 8), (s["hours"], font(27), SUB, 0)):
+        for line in wrap(d, text, f, w):
+            d.text((M, y), line, font=f, fill=color); y += f.size + 14
+        y += gap
+    if y > H - 130:
+        sys.exit("shop card: text too long")
+
 def card(data, n, total, out, base):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.text((M, 80), "알알 - 알콜을 알려드림  @Arlarl_kor", font=font(32, "Bold"), fill=ACC)
     d.text((W - M, 80), f"{n}/{total}", font=font(32), fill=SUB, anchor="ra")
+    if data.get("shop"):
+        shop(img, d, data, base)
+        return finish(img, d, out)
     if data.get("items"):
         rows(img, d, data, base)
         return finish(img, d, out)
@@ -89,6 +124,7 @@ def finish(img, d, out):
 
 src = Path(sys.argv[1])
 spec, outdir = json.loads(src.read_text()), Path(sys.argv[2])
+BG, FG, ACC, SUB = THEMES.get(spec["meta"].get("category"), BLACK)
 outdir.mkdir(parents=True, exist_ok=True)
 for i, c in enumerate(spec["cards"], 1):
     card(c, i, len(spec["cards"]), outdir / f"card{i}.jpg", src.parent)

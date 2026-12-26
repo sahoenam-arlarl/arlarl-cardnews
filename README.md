@@ -35,6 +35,22 @@ Three posts, allowed in addition to the daily news and mart posts. Folders: `pos
 - Every ranked entry needs a photo of that exact bottle or brand: official brand or press pages, or Wikimedia Commons, with credit. If one is missing, publish nothing and ask the owner for that photo. Do not get around blocked sites.
 - Caption: max 5 hashtags and the full warning sentence.
 
+## Whisky pairing posts (Wed-Sun 16:00)
+The owner approved automatic publishing on 2026-12-26. First post 2026-12-30. Folder: `posts/<KST date>-pairing/`, meta.category "페어링", 5-6 cards.
+Region by weekday: Wed 서울 한강 이남, Thu 경기 북부 (고양 파주 의정부 양주 동두천 포천 연천 남양주 구리 가평), Fri 경기 남부 (the rest of 경기), Sat 부산, Sun 서울 한강 이북.
+- Pick one whisky at random from bottles sold in Korea, not used in an earlier `-pairing` post. Card 1: bottle photo (rules above), region and whisky. Card 2: what it tastes like, from an opened source, and what food suits it.
+- Then 3-4 restaurants in the region, one `shop` card each, and a last card comparing corkage with check date, sources and "방문 전 매장에 확인하세요".
+- **Whisky corkage is required.** Use only a restaurant whose fee (or free) for whisky is stated by the restaurant, its CatchTable or DiningCode listing, or its own site. "콜키지 프리" without the word 위스키 (or 주류 전체) does not count. Add conditions: bottle limit, extra bottles, days, size. CatchTable pages cannot be opened directly: the listing text shown in search results is enough, never work around the block. Ignore listings that conflict or look closed.
+- Photos: Korea Tourism Organization photos through the public repo `sahoenam-arlarl/food_chelin` (`pool/서울|경기|부산.json`, field `photos`; read only). Prefer restaurants found there. Look at the photos to tell shop from food, never crop or alter them, credit "사진: 한국관광공사". Photos the owner sends may be used. Never take blog, Naver, CatchTable or Google photos, and never capture Street View or 거리뷰.
+- No usable photo: leave out `store`, `food` and `credit`; the card shows a wide map instead.
+- Map: `python3 scripts/mapimg.py LAT LON map-1.png` (add `900 480` without photos). Check that the pin matches the address.
+- `shop` card: `{"title": name, "shop": {"store": {"image"}, "food": {"image"}, "credit", "map", "point", "corkage", "corkage_note", "address", "hours"}}`.
+- Record restaurants in `data/pairing_shops.csv` (date,region,whisky,name,address,corkage,source). Do not reuse one within 8 weeks, and check its fee again when reusing.
+- Fewer than 3 confirmed restaurants: publish nothing and say so.
+
+## Card colors
+`render.py` picks the color from meta.category (owner request, 2026-12-26): 마트행사 brown, 페어링 navy, 순위 and 데이터 beige, everything else black. Always use exactly these category names.
+
 ## Naver blog posts
 The owner pastes and publishes on Naver personally. Never log in to, fill in or post to Naver from an automated run.
 1. Write `blog/<post folder name>/post.json` like `blog/2026-12-25/post.json`: rewritten as an article, only facts from the opened sources, no invented tasting experience, full warning sentence, sources and date.
