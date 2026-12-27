@@ -1,0 +1,94 @@
+{
+ "category": "순위",
+ "label": "위스키 판매 순위",
+ "youtube_title": "선물용 위스키 판매 순위 TOP 5, 1위는?",
+ "caption": "🥃 지난 연말·설 선물 시즌, 어떤 위스키가 가장 많이 팔렸을까요?\n\n5위 발렌타인 21년\n4위 히비키 하모니\n3위 조니워커 블루 라벨\n2위 로얄살루트 21년\n1위 발베니 더블우드 12년\n\n기준: 데일리샷 판매 순위 (2025.12.1~2026.2.16, 8만 원 이상 위스키, 해외직구·면세점 제외)\n사진: 데일리샷, House of Suntory, Wikimedia Commons(CC0), Ras / Wikimedia Commons(CC BY-SA 3.0)\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.\n\n#위스키 #위스키순위 #발베니 #위스키선물 #알콜을알려드림",
+ "sources": [
+  "https://dailyshot.co/blog/whisky-gift-for-elders-top5-614c9ba4"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/b21.png",
+    "posts/2026-12-25-rank-bottle/img/hibiki.png",
+    "posts/2026-12-25-rank-bottle/img/balv.png",
+    "posts/2026-12-25-rank-bottle/img/blue.png",
+    "posts/2026-12-25-rank-bottle/img/royal.png"
+   ],
+   "title": "선물용 위스키\n판매 TOP 5",
+   "line": "지난 연말·설, 1위는 뭐였을까?",
+   "note": "데일리샷 2025.12.1~2026.2.16 판매 순위\n8만 원 이상, 해외직구·면세점 제외"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/b21.png"
+   ],
+   "big": "5위",
+   "title": "발렌타인 21년",
+   "line": "블렌디드",
+   "credit": "사진: 데일리샷"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/hibiki.png"
+   ],
+   "big": "4위",
+   "title": "히비키 하모니",
+   "line": "재패니즈 블렌디드",
+   "credit": "사진: House of Suntory"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/blue.png"
+   ],
+   "big": "3위",
+   "title": "조니워커 블루 라벨",
+   "line": "블렌디드",
+   "credit": "사진: 데일리샷"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/royal.png"
+   ],
+   "big": "2위",
+   "title": "로얄살루트 21년",
+   "line": "블렌디드",
+   "credit": "사진: Wikimedia Commons, CC0"
+  },
+  {
+   "type": "item",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/balv.png"
+   ],
+   "big": "1위",
+   "title": "발베니 더블우드 12년",
+   "line": "싱글몰트",
+   "credit": "사진: Ras / Wikimedia Commons, CC BY-SA 3.0"
+  },
+  {
+   "type": "end",
+   "beats": 8,
+   "images": [
+    "posts/2026-12-25-rank-bottle/img/balv.png",
+    "posts/2026-12-25-rank-bottle/img/royal.png",
+    "posts/2026-12-25-rank-bottle/img/blue.png",
+    "posts/2026-12-25-rank-bottle/img/hibiki.png",
+    "posts/2026-12-25-rank-bottle/img/b21.png"
+   ],
+   "title": "여러분의\n1위는?",
+   "line": "댓글로 알려주세요"
+  }
+ ],
+ "from": "2026-12-25-rank-bottle"
+}
