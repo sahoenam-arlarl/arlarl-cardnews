@@ -1,0 +1,39 @@
+name: reel
+on:
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Folder to test without publishing (empty = publish today's waiting reel)"
+        default: ""
+  push:
+    branches: [main]
+    paths: ["reels/*/reel.json"]
+permissions:
+  contents: write
+concurrency: reel
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          pip install -q pillow numpy opencv-python-headless
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          if [ -n "$CHECK" ]; then python3 scripts/publish_reel.py check "$CHECK"; else python3 scripts/publish_reel.py; fi
+        env:
+          CHECK: ${{ inputs.check }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          if [ -d reels ]; then git add reels; fi
+          git diff --cached --quiet || (git commit -m "Record published reel" && git pull --rebase && git push)
