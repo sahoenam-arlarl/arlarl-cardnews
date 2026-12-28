@@ -19,7 +19,17 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
     try:
         m = json.loads(meta_file.read_text()); branch = f"yt/{d.name}"
         if m.get("not_before") and datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(m["not_before"]):
-            print("SCHEDULED", d.name, m["not_before"]); continue
+            print("SCHEDULED", d.name, m["not_before"])
+            run("git", "fetch", "--depth", "1", "origin", branch)  # tell the owner once per new time, title or video
+            now = {"not_before": m["not_before"], "title": m["title"], "video": run("git", "show", "FETCH_HEAD:video.sha256").split()[0]}
+            seen_file = d / "scheduled.json"; seen = json.loads(seen_file.read_text()) if seen_file.exists() else None
+            if seen != now:
+                t = datetime.datetime.fromisoformat(m["not_before"]).astimezone(datetime.timezone(datetime.timedelta(hours=9)))
+                when = f"{t.month}/{t.day}({'월화수목금토일'[t.weekday()]}) {t:%H:%M}"
+                problem = send(f"🗓 [알알] {'예약 변경' if seen else '예약 등록'}\n{m['title']}\n{when} 유튜브{'·릴스' if (d / 'instagram.txt').exists() else ''}")
+                print(problem or "Telegram message sent")
+                if not problem: seen_file.write_text(json.dumps(now, ensure_ascii=False))
+            continue
         run("git", "fetch", "--depth", "1", "origin", branch)
         parts = sorted(p for p in run("git", "ls-tree", "--name-only", "FETCH_HEAD").split() if p.startswith("video.mp4."))
         h = hashlib.sha256()

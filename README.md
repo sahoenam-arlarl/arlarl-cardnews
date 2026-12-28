@@ -83,3 +83,11 @@ The owner asked on 2026-12-27 for two short videos a day, one at morning and one
 6. `python3 scripts/reel.py reels/<folder> /tmp/check.jpg` and look at every scene. Never commit an mp4.
 7. At 07:30 / 17:30 push the folder once. The `reel` workflow renders and posts it, writes `posted.json` and sends Telegram. A `hold-*.txt` file means the result is unknown: never push or run again, tell the owner.
 Test without publishing: run the `reel` workflow with `check` = `drafts/sample-reel`.
+
+## Telegram notices (owner's instruction 2026-12-28: everything on 알알 is reported on Telegram)
+Already automatic: cards, reels and shorts, YouTube (published, failed, scheduled, schedule changed), blog post ready.
+For anything else, add ONE new file `notices/<YYYY-MM-DD>-<HHMM>-<topic>.txt` and push it to main; the `telegram-notice` workflow sends the text. Never edit an old notice.
+- Send one when a run skips its post or cannot publish (one line: which post, why, what the owner has to do), when a draft is ready for review, or when a scheduled video is put on hold.
+- Do not send one when the post already exists, on a planned day off, or for something the automatic messages above cover.
+- First line: an emoji and `[알알]`, e.g. `⏭ [알알] 오늘 바 노트는 건너뜁니다`. Korean, at most 5 lines. This repository is public: no personal data, prices of deals, tokens or private links.
+- After replacing the video on a `yt/<slug>` branch, run the `youtube-publish` workflow (workflow_dispatch) so the change is announced.
