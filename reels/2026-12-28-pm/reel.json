@@ -1,0 +1,89 @@
+{
+ "category": "위스키",
+ "label": "위스키 이름 이야기",
+ "from": "2026-12-25",
+ "youtube_title": "카발란 란, 이름에 담긴 뜻은? 대만 싱글몰트 위스키",
+ "caption": "🌸 '카발란 란', 이름만 봐서는 뜻을 알기 어렵습니다. 힌트는 상자와 라벨에 그려진 난초입니다.\n\n카발란 란 싱글몰트\n· 증류소가 있는 대만 이란현, 그곳을 상징하는 난초에서 영감을 받은 제품\n· 버번 배럴, 포트 캐스크, S.T.R 와인 캐스크 원액을 조합\n· S.T.R은 와인을 담았던 통의 안쪽을 깎고(Shaving), 굽고(Toasting), 다시 태우는(Recharring) 공법\n· 알코올 도수 43%, 700ml\n· 전국 이마트와 트레이더스 홀세일 클럽 판매 (2026년 12월 24일 발표)\n\n가격은 확인한 기사에 없어 적지 않았습니다. 업체 발표 기준이며 매장별 재고는 다를 수 있습니다.\n출처: 뉴데일리, 파이낸셜뉴스 (2026.12.24), Whisky Magazine(S.T.R 설명)\n사진: 골든블루\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.\n\n#위스키 #카발란 #카발란란 #싱글몰트 #알콜을알려드림",
+ "sources": [
+  "https://biz.newdaily.co.kr/site/data/html/2026/12/24/2026122450058.html",
+  "https://www.fnnews.com/news/202612241118285889",
+  "https://whiskymag.com/articles/shaved-toasted-recharred-the-cask-that-made-kavalan/"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "beats": 5,
+   "images": [
+    "posts/2026-12-25/product.jpg"
+   ],
+   "title": "이 위스키 이름,\n무슨 뜻일까?",
+   "line": "대만 싱글몰트 '카발란 란'",
+   "credit": "사진: 골든블루"
+  },
+  {
+   "type": "photo",
+   "beats": 7,
+   "images": [
+    "posts/2026-12-25/product.jpg"
+   ],
+   "focus": [
+    6,
+    18,
+    37.5,
+    94
+   ],
+   "title": "힌트는\n상자 속 난초",
+   "line": "증류소가 있는 대만 이란현을 상징하는 꽃",
+   "credit": "사진: 골든블루"
+  },
+  {
+   "type": "words",
+   "beats": 6,
+   "big": "3가지",
+   "title": "서로 다른 통의\n원액을 조합",
+   "line": "버번 배럴 · 포트 캐스크\nS.T.R 와인 캐스크",
+   "note": "업체 발표 기준"
+  },
+  {
+   "type": "words",
+   "beats": 7,
+   "big": "S.T.R",
+   "title": "깎고, 굽고,\n다시 태운 통",
+   "line": "Shaving · Toasting · Recharring\n와인을 담았던 통의 안쪽을 손질하는 공법",
+   "note": "참고: Whisky Magazine"
+  },
+  {
+   "type": "item",
+   "beats": 5,
+   "images": [
+    "posts/2026-12-25/product.jpg"
+   ],
+   "focus": [
+    53,
+    4,
+    79.5,
+    78
+   ],
+   "big": "43%",
+   "title": "알코올 도수",
+   "line": "700ml · 전국 이마트, 트레이더스 판매",
+   "note": "업체 발표 기준, 매장별 재고는 다를 수 있음",
+   "credit": "사진: 골든블루"
+  },
+  {
+   "type": "end",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-25/product.jpg"
+   ],
+   "focus": [
+    53,
+    4,
+    79.5,
+    78
+   ],
+   "title": "뜻이 궁금했던\n술 이름은?",
+   "line": "댓글에 적어 주세요"
+  }
+ ]
+}
