@@ -83,3 +83,6 @@ The owner asked on 2026-12-27 for two short videos a day, one at morning and one
 6. `python3 scripts/reel.py reels/<folder> /tmp/check.jpg` and look at every scene. Never commit an mp4.
 7. At 07:30 / 17:30 push the folder once. The `reel` workflow renders and posts it, writes `posted.json` and sends Telegram. A `hold-*.txt` file means the result is unknown: never push or run again, tell the owner.
 Test without publishing: run the `reel` workflow with `check` = `drafts/sample-reel`.
+
+## Telegram
+The owner wants publish results only (2026-12-28): published or failed, sent automatically by the workflows. Do not add messages for scheduling, drafts, holds or skipped runs.
