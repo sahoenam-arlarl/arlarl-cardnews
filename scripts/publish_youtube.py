@@ -2,6 +2,7 @@
 
 youtube/<slug>/ on main: meta.json {"title","privacy","paid"}, description.txt, thumb.jpg (optional)
 branch yt/<slug>: the mp4 cut into parts video.mp4.00, .01 ... (each under 95 MB) and video.sha256
+instagram.txt (optional): caption; the same vertical video is also posted as a Reel after YouTube succeeds
 A folder that already has uploaded.json is never uploaded again.
 """
 import hashlib, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
@@ -28,7 +29,7 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
         # From here on a retry could post twice, so leave a marker until the result is known
         (d / "hold.txt").write_text("Upload started. Check YouTube Studio before removing this file.\n")
         cmd = [sys.executable, "scripts/upload_youtube.py", "/tmp/video.mp4", "--title", m["title"],
-               "--description", (d / "description.txt").read_text(), "--privacy", m.get("privacy", "private")]
+               "--description", (d / "description.txt").read_text(), "--privacy", m.get("privacy", "private"), "--tags", ",".join(m.get("tags", []))]
         r = subprocess.run(cmd + (["--paid"] if m.get("paid") else []), capture_output=True, text=True)
         print(r.stdout, r.stderr[-500:])
         vid = re.search(r"UPLOADED id: (\S+)", r.stdout)
@@ -52,8 +53,20 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
                 print("THUMBNAIL OK")
             except urllib.error.HTTPError as x:
                 print("THUMBNAIL FAIL", x.code, re.findall(r'"reason": "(\w+)"', x.read().decode(errors="replace")))
+        reel = ""
+        if (d / "instagram.txt").exists():
+            mark = d / "hold-instagram.txt"
+            mark.write_text("Reel upload started. Check Instagram before removing this file.\n")
+            r = subprocess.run([sys.executable, "scripts/upload_reel.py", "/tmp/video.mp4", "--caption-file", str(d / "instagram.txt"),
+                                "--cover-ms", str(m.get("cover_ms", 1800)), "--publish"], capture_output=True, text=True)
+            print(r.stdout, r.stderr[-500:])
+            got = re.search(r"PUBLISHED (\S+)", r.stdout)
+            if got or re.search(r"(CONTAINER|UPLOAD|STATUS) FAIL", r.stderr): mark.unlink()
+            if not got: raise RuntimeError(f"유튜브는 완료({url}), 릴스 실패: " + r.stderr.strip()[-200:])
+            reel = "\n" + got[1]
+            (d / "uploaded.json").write_text(json.dumps({"id": vid[1], "url": url, "privacy": m.get("privacy", "private"), "instagram": got[1]}))
         subprocess.run(["git", "push", "origin", "--delete", branch], capture_output=True)
-        print(send(f"✅ [알알] 유튜브 업로드 완료\n{m['title']}\n{url}") or "Telegram message sent")
+        print(send(f"✅ [알알] 유튜브{'·릴스' if reel else ''} 업로드 완료\n{m['title']}\n{url}{reel}") or "Telegram message sent")
     except Exception as x:
         failed = True
         print("FAILED", d.name, x)

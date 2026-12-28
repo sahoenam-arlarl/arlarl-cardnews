@@ -10,6 +10,7 @@ p.add_argument("--title", required=True)
 p.add_argument("--description", default="")
 p.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
 p.add_argument("--paid", action="store_true", help="mark as containing paid promotion")
+p.add_argument("--tags", default="", help="comma-separated search tags")
 a = p.parse_args()
 
 
@@ -33,6 +34,8 @@ token = json.load(call(urllib.request.Request("https://oauth2.googleapis.com/tok
 
 meta = {"snippet": {"title": a.title, "description": a.description, "categoryId": "26"},
         "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}}
+if a.tags:
+    meta["snippet"]["tags"] = [t.strip() for t in a.tags.split(",") if t.strip()]
 parts = "snippet,status"
 if a.paid:
     meta["paidProductPlacementDetails"] = {"hasPaidProductPlacement": True}
