@@ -3,9 +3,10 @@
 youtube/<slug>/ on main: meta.json {"title","privacy","paid"}, description.txt, thumb.jpg (optional)
 branch yt/<slug>: the mp4 cut into parts video.mp4.00, .01 ... (each under 95 MB) and video.sha256
 instagram.txt (optional): caption; the same vertical video is also posted as a Reel after YouTube succeeds
+meta "not_before" (ISO time with offset) keeps a video waiting; the workflow cron picks it up after that time
 A folder that already has uploaded.json is never uploaded again.
 """
-import hashlib, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import datetime, hashlib, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from notify import send
 
@@ -17,6 +18,8 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
         continue
     try:
         m = json.loads(meta_file.read_text()); branch = f"yt/{d.name}"
+        if m.get("not_before") and datetime.datetime.now(datetime.timezone.utc) < datetime.datetime.fromisoformat(m["not_before"]):
+            print("SCHEDULED", d.name, m["not_before"]); continue
         run("git", "fetch", "--depth", "1", "origin", branch)
         parts = sorted(p for p in run("git", "ls-tree", "--name-only", "FETCH_HEAD").split() if p.startswith("video.mp4."))
         h = hashlib.sha256()
