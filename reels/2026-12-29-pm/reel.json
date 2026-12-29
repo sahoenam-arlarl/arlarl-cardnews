@@ -1,0 +1,89 @@
+{
+ "category": "바",
+ "label": "알알 바 노트 · 밀라노",
+ "from": "2026-12-29-bar",
+ "youtube_title": "네그로니 스발리아토, 실수로 태어난 칵테일? 밀라노 바 바소",
+ "caption": "🍊 네그로니에 진 대신 스파클링 와인이 들어갔습니다. 이름은 '네그로니 스발리아토', 이탈리아어로 '잘못된 네그로니'라는 뜻입니다.\n\n이 칵테일이 태어난 곳은 이탈리아 밀라노의 바 바소(Bar Basso)입니다.\n\n· 1947년에 문을 연 바\n· 1967년 바텐더 미르코 스토케토가 인수\n· 1972년 네그로니 스발리아토 탄생 (1968년으로 적은 매체도 있음)\n· 병을 잘못 집었다는 이야기가 유명하지만, 장난이었다는 설도 있음\n· 캄파리 + 스위트 베르무트 + 스파클링 와인\n· 미국 푸드앤와인 2026년 '글로벌 테이스트메이커스' 바 부문 1위\n\n📍 Via Plinio 39, 20129 Milano, Italy\n영업시간과 휴무일은 매장에 확인하세요. (확인 날짜: 2026년 12월 29일)\n\n출처: 푸드앤와인(2026.4, AOL), 일 솔레 24 오레(2018.10.14), 디포즈 가이드\n사진: Jwslubbock, 'Bar Basso', Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), 잘라서 사용\n지도: © OpenStreetMap contributors\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.\n\n#칵테일 #네그로니 #네그로니스발리아토 #밀라노 #알콜을알려드림",
+ "sources": [
+  "https://www.aol.com/articles/birthplace-negroni-sbagliato-79-old-083000666.html",
+  "https://www.aol.com/articles/top-10-global-bars-according-043000479.html",
+  "https://en.ilsole24ore.com/art/bar-culto-50-piu-1-anni-bar-basso-dove-e-nato-negroni-sbagliato-AEoiCMLG",
+  "https://www.diffordsguide.com/pubs-and-bars/1781/milano/bar-basso",
+  "https://commons.wikimedia.org/wiki/File:Bar_Basso.jpg"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "beats": 5,
+   "images": [
+    "posts/2026-12-29-bar/basso.jpg"
+   ],
+   "focus": [
+    37,
+    60,
+    75,
+    88
+   ],
+   "title": "잘못 집은 병이\n칵테일이 됐다?",
+   "line": "이탈리아 밀라노의 한 바에서 생긴 일",
+   "credit": "사진: Jwslubbock / Wikimedia Commons, CC BY-SA 3.0 (잘라서 사용)"
+  },
+  {
+   "type": "photo",
+   "beats": 5,
+   "images": [
+    "posts/2026-12-29-bar/basso.jpg"
+   ],
+   "title": "밀라노의\n바 바소",
+   "line": "1947년에 문을 연 바 (Bar Basso)",
+   "credit": "사진: Jwslubbock / Wikimedia Commons, CC BY-SA 3.0"
+  },
+  {
+   "type": "words",
+   "beats": 7,
+   "big": "1972년",
+   "title": "진 대신 들어간\n스파클링 와인",
+   "line": "네그로니를 만들던 바텐더\n미르코 스토케토의 이야기",
+   "note": "탄생 연도를 1968년으로 적은 매체도 있음"
+  },
+  {
+   "type": "words",
+   "beats": 6,
+   "title": "그래서 이름이\n네그로니\n스발리아토",
+   "line": "스발리아토(sbagliato)는\n이탈리아어로 '잘못된'이라는 뜻",
+   "note": "캄파리 + 스위트 베르무트 + 스파클링 와인"
+  },
+  {
+   "type": "words",
+   "beats": 6,
+   "title": "정말\n실수였을까?",
+   "line": "병을 잘못 집었다는 말이 유명하지만\n장난이었다는 이야기도 있다",
+   "note": "참고: 일 솔레 24 오레 (2018.10.14)"
+  },
+  {
+   "type": "photo",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-29-bar/map-1.png"
+   ],
+   "title": "2026년 글로벌\n바 부문 1위",
+   "line": "푸드앤와인 '글로벌 테이스트메이커스'\n위치: Via Plinio 39, Milano",
+   "credit": "지도: © OpenStreetMap contributors"
+  },
+  {
+   "type": "end",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-29-bar/basso.jpg"
+   ],
+   "focus": [
+    36,
+    4,
+    75,
+    90
+   ],
+   "title": "실수일까,\n장난일까?",
+   "line": "여러분의 생각을 댓글로 들려주세요"
+  }
+ ]
+}
