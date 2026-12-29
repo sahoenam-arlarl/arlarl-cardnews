@@ -1,0 +1,107 @@
+{
+ "category": "순위",
+ "label": "2025년 스카치 판매량, 전년 대비",
+ "from": "2026-12-25-rank-brand",
+ "youtube_title": "스카치 위스키 판매량 TOP 5, 혼자 늘어난 브랜드는?",
+ "caption": "📉 2025년 세계에서 많이 팔린 스카치 위스키 브랜드 5곳 중 4곳은 판매량이 줄었습니다. 늘어난 곳은 하나였습니다.\n\n1위 조니워커 2,030만 상자 (-6.0%)\n2위 발렌타인 910만 상자 (-3.2%)\n3위 시바스 리갈 470만 상자 (-1.5%)\n4위 블랙 앤 화이트 340만 상자 (+14.0%)\n5위 듀어스 320만 상자 (-2.4%)\n\n블랙 앤 화이트는 2024년 6위에서 두 계단 올랐습니다.\n\n기준: 2025년 연간 판매량, 1상자 9리터, 증감은 전년 대비. 매출액 순위가 아닙니다. 사진 속 제품은 브랜드 예시입니다.\n출처: The Spirits Business (2026.6.11)\n사진: 데일리샷(조니워커, 발렌타인), Keeezawa / Wikimedia Commons (CC BY-SA 4.0, 시바스 리갈), Pinakpani / Wikimedia Commons (CC BY-SA 4.0, 블랙 앤 화이트), Bacardi(듀어스)\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.\n\n#위스키 #스카치위스키 #조니워커 #블랙앤화이트 #알콜을알려드림",
+ "sources": [
+  "https://www.thespiritsbusiness.com/2026/06/top-10-biggest-selling-scotch-brand-champions-2/",
+  "https://vinepair.com/booze-news/most-popular-scotch-brands-2026/"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-25-rank-brand/img/chivas.png",
+    "posts/2026-12-25-rank-brand/img/b21.png",
+    "posts/2026-12-25-rank-brand/img/blue.png"
+   ],
+   "title": "넷은 줄었는데\n하나만 늘었다",
+   "line": "세계 스카치 위스키 판매량 TOP 5",
+   "note": "출처: The Spirits Business · 사진은 브랜드 제품 예시",
+   "credit": "사진: Keeezawa / Wikimedia Commons, CC BY-SA 4.0 (시바스 리갈) · 데일리샷"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-brand/img/blue.png"
+   ],
+   "big": "-6.0%",
+   "title": "1위 조니워커",
+   "line": "2,030만 상자",
+   "note": "사진은 브랜드 제품 예시",
+   "credit": "사진: 데일리샷"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-brand/img/b21.png"
+   ],
+   "big": "-3.2%",
+   "title": "2위 발렌타인",
+   "line": "910만 상자",
+   "note": "사진은 브랜드 제품 예시",
+   "credit": "사진: 데일리샷"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-brand/img/chivas.png"
+   ],
+   "big": "-1.5%",
+   "title": "3위 시바스 리갈",
+   "line": "470만 상자",
+   "note": "사진은 브랜드 제품 예시",
+   "credit": "사진: Keeezawa / Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "type": "item",
+   "beats": 4,
+   "images": [
+    "posts/2026-12-25-rank-brand/img/dewars.png"
+   ],
+   "big": "-2.4%",
+   "title": "5위 듀어스",
+   "line": "320만 상자",
+   "note": "사진은 브랜드 제품 예시",
+   "credit": "사진: Bacardi"
+  },
+  {
+   "type": "item",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-25-rank-brand/img/bw.png"
+   ],
+   "big": "+14.0%",
+   "title": "4위 블랙 앤 화이트",
+   "line": "340만 상자, TOP 5 중 혼자 증가",
+   "note": "사진은 브랜드 제품 예시",
+   "credit": "사진: Pinakpani / Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "type": "words",
+   "beats": 6,
+   "big": "6위→4위",
+   "title": "1년 만에\n두 계단 상승",
+   "line": "3위와는 아직\n100만 상자 넘게 차이",
+   "note": "2025년 판매량 기준, 1상자 = 9리터\n매출액 순위가 아님 · 출처: The Spirits Business"
+  },
+  {
+   "type": "end",
+   "beats": 6,
+   "title": "이 중 처음 본\n브랜드가 있나요?",
+   "line": "댓글에 이름을 적어 주세요",
+   "images": [
+    "posts/2026-12-25-rank-brand/img/blue.png",
+    "posts/2026-12-25-rank-brand/img/b21.png",
+    "posts/2026-12-25-rank-brand/img/chivas.png",
+    "posts/2026-12-25-rank-brand/img/bw.png",
+    "posts/2026-12-25-rank-brand/img/dewars.png"
+   ]
+  }
+ ]
+}
