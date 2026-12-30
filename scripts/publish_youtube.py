@@ -69,7 +69,9 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
             reel = "\n" + got[1]
             (d / "uploaded.json").write_text(json.dumps({"id": vid[1], "url": url, "privacy": m.get("privacy", "private"), "instagram": got[1]}))
         subprocess.run(["git", "push", "origin", "--delete", branch], capture_output=True)
-        print(send(f"✅ [알알] 유튜브{'·릴스' if reel else ''} 업로드 완료\n{m['title']}\n{url}{reel}") or "Telegram message sent")
+        # The YouTube API cannot turn ads on, so long-form notices link straight to the owner's setting
+        ads = "" if reel else f"\n\n💰 수익 창출 켜기 (PC): https://studio.youtube.com/video/{vid[1]}/monetization/ads"
+        print(send(f"✅ [알알] 유튜브{'·릴스' if reel else ''} 업로드 완료\n{m['title']}\n{url}{reel}{ads}") or "Telegram message sent")
     except Exception as x:
         failed = True
         print("FAILED", d.name, x)
