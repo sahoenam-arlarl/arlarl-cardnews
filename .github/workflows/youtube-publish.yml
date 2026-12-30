@@ -1,7 +1,9 @@
 name: youtube-publish
 on:
   workflow_dispatch:
-  schedule:  # 13:00 KST, then retries in case GitHub skips one; finished videos are never repeated
+  schedule:  # 11:00 and 13:00 KST, then retries in case GitHub skips one; finished videos are never repeated
+    - cron: "1 2 * * *"
+    - cron: "21 2 * * *"
     - cron: "1 4 * * *"
     - cron: "21 4 * * *"
     - cron: "51 4 * * *"
