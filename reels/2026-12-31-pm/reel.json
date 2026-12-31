@@ -1,0 +1,70 @@
+{
+ "category": "바",
+ "label": "알알 바 노트 · 서울 제스트",
+ "from": "2026-12-28-bar",
+ "youtube_title": "청담동 바 제스트, 한라봉 하나로 칵테일 세 가지를 만드는 법",
+ "caption": "🍊 한라봉 하나를 과즙, 껍질, 과육으로 나눠 칵테일 세 가지에 쓰는 바가 있습니다. 서울 청담동 제스트(Zest) 이야기입니다.\n\n· 과즙: 제주 가리발디\n· 껍질: 가루로 만들어 커스터드 사워\n· 남은 과육: 피클로 만들어 마티니 계열 오 마이 깁슨\n· 탄산수, 토닉워터, 콜라도 직접 만듭니다\n· 이름은 제로(Zero)와 웨이스트(Waste)를 합친 말이면서 감귤류 껍질이라는 뜻\n· 아시아 50 베스트 바 2026에서 2위\n\n재료 활용법은 2024년 인터뷰 기준이며 메뉴는 바뀔 수 있습니다.\n📍 서울 강남구 도산대로55길 26 하늘빌딩 1층 (2026년 12월 28일 확인)\n연말연시 영업시간은 다를 수 있으니 방문 전 매장에 확인하세요.\n\n출처: CLASS(2024.5.22), 서울경제, 코리아타임스(2026.7.29), 비짓강남(주소)\n지도: © OpenStreetMap contributors (ODbL)\n\n경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아의 출생 위험을 높입니다.\n\n#제스트 #청담바 #칵테일 #제로웨이스트 #알콜을알려드림",
+ "sources": [
+  "https://classbarmag.com/news/fullstory.php/aid/1448/International_spotlight:_CLASS_explores_Zest_in_Seoul.html",
+  "https://www.sedaily.com/article/13366894",
+  "https://www.koreatimes.co.kr/amp/lifestyle/travel-food/20260729/seoul-claims-4-spots-on-asias-50-best-bars-2026-zest-retains-no-2-ranking",
+  "https://visitgangnam.net/en/places/zest"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "beats": 5,
+   "title": "한라봉 하나로\n칵테일 세 가지?",
+   "line": "껍질과 과육까지 쓰는 서울의 한 바"
+  },
+  {
+   "type": "words",
+   "beats": 5,
+   "big": "과즙",
+   "title": "'제주 가리발디'로",
+   "line": "짜낸 즙이 들어가는 칵테일",
+   "note": "참고: CLASS (2024.5.22) · 메뉴는 바뀔 수 있음"
+  },
+  {
+   "type": "words",
+   "beats": 5,
+   "big": "껍질",
+   "title": "가루로 만들어\n'커스터드 사워'로",
+   "line": "즙을 짜고 남은 껍질의 쓰임",
+   "note": "참고: CLASS (2024.5.22) · 메뉴는 바뀔 수 있음"
+  },
+  {
+   "type": "words",
+   "beats": 5,
+   "big": "과육",
+   "title": "피클로 만들어\n'오 마이 깁슨'으로",
+   "line": "마티니 계열 칵테일에 쓴다",
+   "note": "참고: CLASS (2024.5.22) · 메뉴는 바뀔 수 있음"
+  },
+  {
+   "type": "words",
+   "beats": 7,
+   "big": "Zest",
+   "title": "이름에도\n뜻이 두 가지",
+   "line": "제로(Zero)와 웨이스트(Waste)를 합친 말\n감귤류 껍질을 뜻하는 영어 단어",
+   "note": "참고: CLASS · 서울경제"
+  },
+  {
+   "type": "photo",
+   "beats": 6,
+   "images": [
+    "posts/2026-12-28-bar/map-1.png"
+   ],
+   "title": "서울 청담동\n바 제스트",
+   "line": "아시아 50 베스트 바 2026에서 2위",
+   "note": "참고: 코리아타임스 (2026.7.29)",
+   "credit": "지도: © OpenStreetMap contributors"
+  },
+  {
+   "type": "end",
+   "beats": 6,
+   "title": "버리기 전에\n쓰임을 한 번 더",
+   "line": "메뉴와 영업시간은 바뀔 수 있어\n방문 전 매장에 확인하세요"
+  }
+ ]
+}
