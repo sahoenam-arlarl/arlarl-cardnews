@@ -12,10 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          ffmpeg -loglevel error -f lavfi -i testsrc2=s=1080x1920:r=30:d=6 -f lavfi -i sine=f=440:d=6 -af volume=0.1 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -movflags +faststart -shortest /tmp/t.mp4
-          echo "== TEST pattern"; python3 scripts/upload_reel.py /tmp/t.mp4 2>&1 || true
-          echo "== TEST video2"; python3 scripts/upload_reel.py retry/video2.mp4 2>&1 || true
-          echo "== TEST video1"; python3 scripts/upload_reel.py retry/video.mp4 2>&1 || true
+          T() { echo "== TEST $1"; python3 scripts/upload_reel.py "$2" 2>&1 || true; }
+          ffmpeg -loglevel error -i retry/video2.mp4 -an -c copy -movflags +faststart /tmp/silent.mp4
+          ffmpeg -loglevel error -i retry/video2.mp4 -t 20 -c copy -movflags +faststart /tmp/short.mp4
+          T nobgm retry/nobgm.mp4
+          T silent /tmp/silent.mp4
+          T first20s /tmp/short.mp4
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
