@@ -4,6 +4,7 @@ python3 scripts/reel.py FOLDER check.jpg       one still per scene on a single s
 All sound is synthesised here, so no music licence is needed.
 """
 import json, math, re, subprocess, sys, tempfile, wave
+from datetime import date
 from functools import lru_cache
 from multiprocessing import get_context
 from pathlib import Path
@@ -27,6 +28,10 @@ THEMES = {
     "순위": th((243, 233, 214), (228, 212, 184), (46, 30, 20), (150, 70, 14), (104, 80, 58), (238, 180, 92), (214, 140, 52)),
 }
 THEMES["데이터"] = THEMES["순위"]
+# Each kind of post has its own background, scene change, layout and music, so videos do not all look alike.
+# liquid: whisky wave / night: drifting lights, centred text / table: plate rings / tag: stripes / press: blurred photo
+LOOKS = {"순위": "liquid", "데이터": "liquid", "바": "night", "페어링": "table", "마트행사": "tag"}
+LOOK = "press"
 
 
 @lru_cache(None)
@@ -80,7 +85,7 @@ def rise(fr, layer, x, y, p, center=False):
     part = layer[:layer.shape[0] - cut]
     if len(part): put(fr, part, (W - layer.shape[1]) / 2 if center else x, y + cut)
 
-def photo_card(path, mw, mh, focus=None):
+def photo_card(path, mw, mh, focus=None, b=14):
     """Photo print with rounded corners. The whole photo is shown unless focus gives a crop box in percent."""
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGBA")
     if focus:
@@ -91,9 +96,8 @@ def photo_card(path, mw, mh, focus=None):
         paper.alpha_composite(im, ((paper.width - im.width) // 2, (paper.height - im.height) // 2)); im = paper
     k = min(mw / im.width, mh / im.height)
     im = im.convert("RGB").resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
-    b = 14
     card = Image.new("RGB", (im.width + 2 * b, im.height + 2 * b), (255, 253, 248)); card.paste(im, (b, b))
-    m = Image.new("L", (card.width * 2, card.height * 2)); ImageDraw.Draw(m).rounded_rectangle((0, 0, m.width - 1, m.height - 1), 52, fill=255)
+    m = Image.new("L", (card.width * 2, card.height * 2)); ImageDraw.Draw(m).rounded_rectangle((0, 0, m.width - 1, m.height - 1), 52 if b else 28, fill=255)
     card.putalpha(m.resize(card.size, Image.LANCZOS))
     return np.asarray(card)
 
@@ -137,6 +141,64 @@ def liquid(fr, level, k, th_, wet, amp=1.0):
         if by > level + 46: cv2.circle(fr, (int(bx), int(by)), int(4 + 9 * s), rim, 2, cv2.LINE_AA)
 
 
+def backdrop(spec, scenes):
+    """Static picture(s) that move() slides or decorates. Larger than the frame where it has to travel."""
+    t = THEMES.get(spec["category"], BLACK)
+    if LOOK == "tag":
+        g = cv2.resize(grad(t["a"], t["b"]), (W + 240, H)); yy, xx = np.mgrid[0:H, 0:W + 240]
+        on = ((xx + yy) // 60 % 4 == 0)[..., None]
+        return np.where(on, cv2.add(g, np.full_like(g, 9)), g)
+    if LOOK == "press":
+        src = next((s.s["paths"][0] for s in scenes if s.s["paths"]), None)
+        if src:
+            im = ImageOps.fit(ImageOps.exif_transpose(Image.open(src)).convert("RGB"), (150, 260), Image.LANCZOS)
+            big = cv2.resize(cv2.GaussianBlur(np.asarray(im), (0, 0), 7), (W + 160, H + 160), interpolation=cv2.INTER_CUBIC)
+            return cv2.addWeighted(big, .26, np.full_like(big, 1) * np.array(t["b"], np.uint8), .8, 0)
+        return cv2.resize(grad(t["a"], t["b"]), (W + 160, H + 160))
+    return grad(t["a"], t["b"])
+
+def move(gk, total):
+    if LOOK == "tag":
+        o = gk % 240; return np.ascontiguousarray(PLATE[:, o:o + W])
+    if LOOK == "press":
+        o = int(160 * gk / total); return np.ascontiguousarray(PLATE[160 - o:160 - o + H, o:o + W])
+    fr = PLATE.copy()
+    if LOOK == "night":
+        q = np.zeros((H // 4, W // 4, 3), np.uint8)
+        for i in range(15):
+            s = (i * 137.5) % 100 / 100
+            x, y = (i * 83 + gk * (.10 + .16 * s)) % 330 - 30, 40 + (i * 149) % 420 + 9 * math.sin(gk * .02 + i)
+            v = .13 + .07 * math.sin(gk * .05 + i * 2)
+            cv2.circle(q, (int(x * 16), int(y * 16)), int((12 + 24 * s) * 16), tuple(int(c * v) for c in ((244, 170, 90), (230, 90, 110), (250, 210, 150))[i % 3]), -1, cv2.LINE_AA, 4)
+        return cv2.add(fr, cv2.resize(cv2.GaussianBlur(q, (0, 0), 2.2), (W, H)))
+    ring = tuple(int(b + (c - b) * .15) for b, c in zip(THEMES["페어링"]["a"], THEMES["페어링"]["ac"]))
+    for j, (cx, cy) in enumerate(((1010, 420), (90, 1660))):      # table: two plates turning slowly
+        for i in range(5):
+            cv2.circle(fr, (cx, cy), 110 + 74 * i + int(8 * math.sin(gk * .04 + i + j)), ring, 3, cv2.LINE_AA)
+        for i in range(24):
+            a = gk * .008 * (-1) ** j + i * math.pi / 12
+            cv2.line(fr, (int(cx + 420 * math.cos(a)), int(cy + 420 * math.sin(a))), (int(cx + 446 * math.cos(a)), int(cy + 446 * math.sin(a))), ring, 3, cv2.LINE_AA)
+    return fr
+
+def change(old, new, p):
+    """Scene change for every look but liquid. p runs 0-1."""
+    e = ease(p); out = new.copy()
+    if LOOK == "press":                                   # push sideways
+        x = int(W * e); out[:, :W - x] = old[:, x:]; out[:, W - x:] = new[:, :x]
+    elif LOOK == "table":                                 # push upwards
+        y = int(H * e); out[:H - y] = old[y:]; out[H - y:] = new[:y]
+    elif LOOK == "night":                                 # iris
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (W // 2, 900), int(1420 * p ** 1.4), 255, -1, cv2.LINE_AA)
+        out = old.copy(); cv2.copyTo(new, m, out)
+    else:                                                 # tag: blinds
+        n = 8; h = H // n
+        for i in range(n):
+            x = int(W * ease(p * 1.5 - i * .06)); y = i * h
+            if i % 2: out[y:y + h, :W - x] = old[y:y + h, :W - x]
+            else: out[y:y + h, x:] = old[y:y + h, x:]
+    return out
+
+
 class Scene:
     def __init__(self, spec, s, i, n):
         self.t, self.s, self.i, self.n, self.last = THEMES.get(spec["category"], BLACK), s, i, s["beats"] * BF, i == n - 1
@@ -148,8 +210,10 @@ class Scene:
         self.line = T("line", 46, 600, t["fg"], smallest=34)
         self.note = T("note", 32, 500, t["sub"], smallest=26)
         self.credit = [text(x, 24, 500, t["sub"]) for x in wrap(s["credit"], 24, 500, R - L)] if s.get("credit") else []
-        mw, mh = {"hook": (330, 470) if len(s["paths"]) > 1 else (800, 560), "item": (640, 640), "photo": (860, 640), "end": (165, 260)}.get(self.kind, (300, 400))
-        self.cards = [photo_card(p, mw, mh, s.get("focus")) for p in s["paths"]]
+        mw, mh = {"hook": (330, 470) if len(s["paths"]) > 1 else (800, 560), "item": (640, 640), "photo": (860, 640), "end": (165, 260) if len(s["paths"]) > 1 else (460, 330)}.get(self.kind, (300, 400))
+        if LOOK == "press" and self.kind == "photo": mw, mh = 960, 700
+        self.cards = [photo_card(p, mw, mh, s.get("focus"), 0 if LOOK == "press" else 14) for p in s["paths"]]
+        self.tilt = {"press": 0, "night": 0, "table": -.8}.get(LOOK, 1)
         self.big = text(s["big"], 210 if self.kind == "item" else 250, 900, t["ac"], smallest=90, track=-.05) if s.get("big") else None
         self.warn = [text(x, 29, 500, t["fg"]) for x in wrap(WARN, 29, 500, R - L)] if self.kind == "end" else []
         if self.kind == "bars":
@@ -157,24 +221,28 @@ class Scene:
 
     def draw(self, k, gk, total):
         t = self.t
-        fr = BASE[0].copy()
+        wave = LOOK == "liquid"
+        fr = BASE[0].copy() if wave else move(gk, total)
         lv = 1735 - 100 * gk / total                     # fills up as the video goes on
-        liquid(fr, lv, gk, t, BASE[1])
+        if wave: liquid(fr, lv, gk, t, BASE[1])
         a = k if self.i == 0 else k - 5
-        put(fr, self.head, L, 232); put(fr, self.tag, L, 284)
+        put(fr, self.head, self.at(self.head), 232); put(fr, self.tag, self.at(self.tag), 284)
         getattr(self, self.kind)(fr, a if self.i else k + 9, k)   # first frame already shows the title
         cut = 8                                          # the whisky washes over the screen between scenes
-        if not self.last and self.n - k <= cut:
+        if wave and not self.last and self.n - k <= cut:
             p = 1 - (self.n - k) / cut
             liquid(fr, lv + (-90 - lv) * p ** 1.6, gk, t, BASE[1], 2.2)
-        if self.i and k < cut + 2:
+        if wave and self.i and k < cut + 2:
             p = k / (cut + 2)
             liquid(fr, -90 + (lv + 90) * p ** 1.5, gk, t, BASE[1], 2.2)
         return fr
 
+    def at(self, im):
+        return L + (R - L - im.shape[1]) / 2 if LOOK == "night" else L
+
     def stack(self, fr, layers, y, k, start, lead=1.0):
         for j, im in enumerate(layers):
-            rise(fr, im, L, y, (k - start - j * 3) / 12); y += int(im.shape[0] * lead)
+            rise(fr, im, self.at(im), y, (k - start - j * 3) / 12); y += int(im.shape[0] * lead)
         return y
 
     def hook(self, fr, k, raw):
@@ -182,7 +250,7 @@ class Scene:
         for j, c in enumerate(self.cards):                # fan of cards
             p = back((k - j * 2 + 4) / 15); u = j - (n - 1) / 2
             sway = 1.2 * math.sin(raw * .07 + j)
-            stick(fr, c, W / 2 + u * 138 * p, 1230 + abs(u) * 26 + (1 - p) * 500, -u * 7 * p + sway, 1, (raw - 34 - j * 5) / 14)
+            stick(fr, c, W / 2 + u * {2: 370, 3: 250, 4: 175}.get(n, 138) * p, 1230 + abs(u) * 26 + (1 - p) * 500, (-u * 7 * p + sway) * (self.tilt or .3), 1, (raw - 34 - j * 5) / 14)
         y = self.stack(fr, self.title, 380, k, 0, .92)
         y = self.stack(fr, self.line, y + 18, k, 8, 1.05)
         self.stack(fr, self.note, 1530, k, 12, 1.08); self.stack(fr, self.credit, 1530 + 38 * len(self.note), k, 14)
@@ -191,14 +259,14 @@ class Scene:
         if self.big is not None and k > 0:                # rank or price stamps in behind the photo
             g = 1 + .5 * (1 - ease(k / 9)); b = self.big
             if g > 1.004: b = cv2.resize(b, None, fx=g, fy=g)
-            put(fr, b, L - 6, 322 + (self.big.shape[0] - b.shape[0]) / 2, min(k / 4, 1))
+            put(fr, b, self.at(b) - 6, 322 + (self.big.shape[0] - b.shape[0]) / 2, min(k / 4, 1))
         p = back((k - 5) / 14)
         if k > 4:
             d = (raw / self.n - .5)
             c = self.cards[0]
             cy = 1235 - c.shape[0] / 2
-            stick(fr, c, 575 + 14 * d, cy - (1 - p) * 760, 3 + 3 * d - 16 * (1 - p), 1 + .035 * raw / self.n, (k - 20) / 16)
-            for j in range(18):                           # drops thrown up when the photo lands
+            stick(fr, c, (512 if LOOK == "night" else 575) + 14 * d, cy - (1 - p) * 760, (3 + 3 * d - 16 * (1 - p)) * self.tilt, 1 + .035 * raw / self.n, (k - 20) / 16)
+            for j in range(18 if LOOK == "liquid" else 0):                           # drops thrown up when the photo lands
                 q = (k - 13) / FPS
                 if 0 <= q < .9:
                     vx, vy = (j * 97 % 760) - 380, -500 - (j * 171 % 620)
@@ -210,7 +278,13 @@ class Scene:
 
     def photo(self, fr, k, raw):
         c, p = self.cards[0], back((k - 2) / 14)
-        stick(fr, c, 520, 400 + c.shape[0] / 2 - (1 - p) * 700, -1.6 + 2 * raw / self.n - 9 * (1 - p), 1 + .04 * raw / self.n, (k - 18) / 16)
+        if LOOK in ("press", "table"):                    # headline first, photo underneath
+            y = self.stack(fr, self.title, 380, k, 0, .95)
+            y = self.stack(fr, self.line, y + 14, k, 6, 1.08) + 50
+            if y + c.shape[0] > 1530: c = self.cards[0] = photo_card(self.s["paths"][0], 960, 1500 - y, self.s.get("focus"), 0 if LOOK == "press" else 14)
+            if k > 2: stick(fr, c, 540 if LOOK == "press" else 512, y + c.shape[0] / 2 + (1 - ease((k - 2) / 14)) * 900, (1.4 - 2 * raw / self.n) * self.tilt, 1 + .03 * raw / self.n, (k - 18) / 16)
+            return self.stack(fr, self.note + self.credit, 1550, k, 18, 1.02)
+        stick(fr, c, 520, 400 + c.shape[0] / 2 - (1 - p) * 700, (-1.6 + 2 * raw / self.n - 9 * (1 - p)) * self.tilt, 1 + .04 * raw / self.n, (k - 18) / 16)
         y = self.stack(fr, self.title, max(400 + c.shape[0] + 70, 960), k, 8, .95)
         self.stack(fr, self.line, y + 14, k, 14, 1.08)
         self.stack(fr, self.note + self.credit, 1540, k, 18, 1.02)
@@ -229,7 +303,7 @@ class Scene:
     def words(self, fr, k, raw):
         y = 440
         if self.big is not None:
-            rise(fr, self.big, L - 6, y, k / 12); y += self.big.shape[0] + 20
+            rise(fr, self.big, self.at(self.big) - 6, y, k / 12); y += self.big.shape[0] + 20
         y = self.stack(fr, self.title, y, k, 5, .98)
         self.stack(fr, self.line, y + 26, k, 12, 1.12); self.stack(fr, self.note, 1540, k, 18, 1.05)
 
@@ -243,6 +317,24 @@ class Scene:
                 stick(fr, c, W / 2 + (j - (n - 1) / 2) * 186, y + 140 + (1 - p) * 260, 2.5 * (-1) ** j, p, (raw - 50 - j * 5) / 14)
         self.stack(fr, self.warn, 1370, k, 10, 1.02)
 
+
+def kind(c): return "순위·데이터" if c in ("순위", "데이터") else c if c in LOOKS else "뉴스"
+
+def repeats(folder, spec):
+    """Owner, 2026-12-31: videos felt alike. Not the same kind twice running, figures at most once in 7 days."""
+    if folder.parent != ROOT / "reels": return []
+    day = lambda name: date.fromisoformat(name[:10])
+    past = [(p.name, json.loads((p / "reel.json").read_text())) for p in sorted(folder.parent.iterdir())
+            if (p / "reel.json").exists() and p.name < folder.name]
+    if not past: return []
+    out, mine, last = [], kind(spec["category"]), past[-1][1]
+    if kind(last["category"]) == mine: out.append(f"same kind of post as the previous video ({mine})")
+    if mine == "순위·데이터" and any(kind(s["category"]) == mine and (day(folder.name) - day(n)).days < 7 for n, s in past):
+        out.append("a ranking or sales-figure video was posted within the last 7 days")
+    end = lambda s: s["scenes"][-1]
+    if "댓글" in end(spec).get("line", "") and "댓글" in end(last).get("line", ""): out.append("the previous video also ended by asking for comments: end this one differently")
+    if any(end(s).get("title") == end(spec).get("title") for _, s in past[-14:]): out.append("this closing title was already used")
+    return out
 
 def load(folder):
     spec, bad = json.loads((folder / "reel.json").read_text()), []
@@ -262,6 +354,7 @@ def load(folder):
     if len(re.findall(r"#\S+", spec["caption"])) > 5: bad.append("at most 5 hashtags")
     if not spec.get("sources"): bad.append("sources is empty")
     if not 5 <= len(spec["youtube_title"]) <= 90: bad.append("youtube_title must be 5-90 characters")
+    bad += repeats(folder, spec)
     if bad: sys.exit("\n".join(bad))
     return spec
 
@@ -287,6 +380,52 @@ def music(scenes, starts, total):
     t = tt(.07); hat = np.diff(rng.normal(size=len(t) + 1)) * np.exp(-t * 60)
     t = tt(1.6); clink = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((2093, 1, 4), (3310, .7, 6), (4870, .5, 9), (6620, .3, 14)))
     t = tt(.75); pour = (lp(rng.normal(size=len(t)), 14) * 2.2 + .12 * np.sin(2 * np.pi * (260 + 420 * t) * t + 3 * np.sin(2 * np.pi * 17 * t))) * np.sin(np.pi * t / .75) ** 1.5
+    def pluck(m, d=.5, bright=6):                          # nylon-string-like
+        t = tt(d); f = hz(m); return sum(np.sin(2 * np.pi * f * h * t) / h * np.exp(-t * (3 + h * bright)) for h in (1, 2, 3, 4)) * np.minimum(t * 500, 1)
+    def mallet(m):
+        t = tt(.6); f = hz(m); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 7) + .4 * np.sin(8 * np.pi * f * t) * np.exp(-t * 28)) * np.minimum(t * 900, 1)
+    def pad(m, d):
+        t = tt(d); f = hz(m); return (np.sin(2 * np.pi * f * t) + np.sin(2 * np.pi * f * 1.004 * t) + .3 * np.sin(4 * np.pi * f * t)) * np.minimum(t * 2.5, 1) * np.minimum((d - t) * 2.5, 1)
+    t = tt(.05); rim = np.sin(2 * np.pi * 1700 * t) * np.exp(-t * 90)
+    t = tt(.4); whoosh = lp(rng.normal(size=len(t)), 6) * np.sin(np.pi * t / .4) ** 2
+    if LOOK != "liquid":
+        half = beat / 2
+        songs = {"press": [(33, (57, 60, 64, 67)), (29, (57, 60, 64, 65)), (36, (55, 60, 64, 67)), (31, (55, 59, 62, 67))],   # Am F C G
+                 "night": [(36, (58, 62, 63, 67)), (41, (56, 60, 63, 67)), (34, (58, 62, 65, 68)), (39, (58, 62, 63, 67))],   # Cm9 Fm9 Bb7 Eb
+                 "table": [(36, (55, 59, 62, 64)), (33, (55, 60, 64, 67)), (38, (57, 60, 64, 65)), (31, (55, 59, 62, 65))],   # Cmaj9 Am7 Dm9 G7
+                 "tag": [(41, (57, 60, 65, 69)), (38, (57, 62, 65, 69)), (34, (58, 62, 65, 70)), (36, (55, 60, 64, 70))]}[LOOK]  # F Dm Bb C7
+        for b in range(int(sec / beat) + 1):
+            at = b * beat; root, ch = songs[(b // 4) % 4]; q = b % 4
+            if LOOK == "press":
+                add(at, kick, .75); add(at + half, hat, .14)
+                if q in (1, 3): add(at, brush, .8)
+                for h, n_ in enumerate((0, 12, 0, 10)): add(at + h * half / 2, bass(root + n_, half / 2), .3)
+                if q in (0, 2):
+                    for m in ch: add(at + (0 if q == 0 else half), pluck(m + 12, .25, 9), .1)
+            elif LOOK == "night":
+                if q == 0:
+                    for m in ch: add(at, pad(m, beat * 4), .035)
+                if q in (0, 2): add(at, bass(root + (0 if q == 0 else 7), beat * 1.9), .45)
+                add(at + (half if b % 2 else 0), keys((ch[(b * 3) % 4]) + 12, beat), .10)
+                if q in (1, 3): add(at, brush, .28)
+            elif LOOK == "table":
+                for h in range(2):
+                    add(at + h * half, hat, .07 if h else .04)
+                add(at, bass(root + (0, 0, 7, 7)[q], beat * .9), .38)
+                if (q, 0) in ((0, 0), (3, 0)): add(at, rim, .16)
+                if q in (1, 2): add(at + half, rim, .16)
+                for h, m in enumerate(ch):
+                    if q in (0, 2): add(at + (half if q == 2 else 0) + h * .012, pluck(m, .7), .11)
+                if q == 3: add(at + half, pluck(ch[3] + 12, .6), .12)
+            else:
+                add(at, kick, .55 if q in (0, 2) else 0); add(at, brush, .55 if q in (1, 3) else 0)
+                add(at, bass(root + (0, 12, 7, 12)[q], half), .36); add(at + half, hat, .08)
+                for h in range(2): add(at + h * half, mallet(ch[(b * 2 + h) * 3 % 4] + 12), .16)
+        for s, st in zip(scenes, starts):
+            if st: add(st / FPS - .05, whoosh, .45)
+            if LOOK == "night" and s.kind in ("item", "photo"): add((st + 17) / FPS, clink, .1)
+        out = np.tanh(out[:n] * 1.1); f = int(.7 * RATE); out[-f:] *= np.linspace(1, 0, f) ** 1.5
+        return (out / np.abs(out).max() * .88 * 32767).astype("<i2")
     chords = [(38, (53, 57, 60, 64)), (43, (53, 57, 59, 64)), (36, (52, 55, 59, 62)), (45, (55, 58, 61, 64))]
     for b in range(int(sec / beat) + 1):
         at = b * beat; root, ch = chords[(b // 4) % 4]; q = b % 4; sw = beat * .64
@@ -307,16 +446,23 @@ def music(scenes, starts, total):
 
 def frame(k):
     for s, st in zip(SCENES, STARTS):
-        if k < st + s.n: return s.draw(k - st, k, TOTAL)
+        if k < st + s.n:
+            fr = s.draw(k - st, k, TOTAL)
+            if LOOK != "liquid" and s.i and k - st < 11:
+                old = SCENES[s.i - 1]
+                fr = change(old.draw(old.n - 1, st - 1, TOTAL), fr, (k - st + 1) / 11)
+            return fr
 
 def encode(k): return frame(k).tobytes()
 
 def main():
-    global SCENES, STARTS, TOTAL, BASE
+    global SCENES, STARTS, TOTAL, BASE, LOOK, PLATE
     folder = Path(sys.argv[1]).resolve(); out = Path(sys.argv[2]) if len(sys.argv) > 2 else folder / "reel.mp4"
     spec = load(folder); t = THEMES.get(spec["category"], BLACK)
+    LOOK = LOOKS.get(spec["category"], "press")
     BASE = grad(t["a"], t["b"]), grad(t["l1"], t["l2"])
     SCENES = [Scene(spec, s, i, len(spec["scenes"])) for i, s in enumerate(spec["scenes"])]
+    PLATE = None if LOOK == "liquid" else backdrop(spec, SCENES)
     STARTS = [sum(s.n for s in SCENES[:i]) for i in range(len(SCENES))]; TOTAL = sum(s.n for s in SCENES)
     if out.suffix == ".jpg":
         ks = [int(a) for a in sys.argv[3:]] or [st + int(s.n * .7) for s, st in zip(SCENES, STARTS)]
