@@ -1,0 +1,21 @@
+name: reel-retry
+on:
+  push:
+    branches: ["retry/2026-12-31-recap-top10"]
+permissions:
+  contents: read
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          python3 scripts/upload_reel.py retry/video.mp4 --caption-file youtube/2026-12-31-recap-top10/instagram.txt --cover-ms 1800 --publish 2>&1 | tee /tmp/log
+          L=$(grep -oE 'https://www.instagram.com/\S+' /tmp/log | head -1)
+          cd scripts && python3 -c "import sys;from notify import send;send('✅ [알알] 릴스 업로드 완료\n조회수로 따져본 2026 바틀 TOP 10\n'+sys.argv[1])" "$L" || true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
