@@ -13,11 +13,10 @@ jobs:
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           T() { echo "== TEST $1"; python3 scripts/upload_reel.py "$2" 2>&1 || true; }
-          ffmpeg -loglevel error -i retry/video2.mp4 -an -c copy -movflags +faststart /tmp/silent.mp4
-          ffmpeg -loglevel error -i retry/video2.mp4 -t 20 -c copy -movflags +faststart /tmp/short.mp4
-          T nobgm retry/nobgm.mp4
-          T silent /tmp/silent.mp4
-          T first20s /tmp/short.mp4
+          ffmpeg -loglevel error -i retry/video2.mp4 -t 40 -c copy -movflags +faststart /tmp/s40.mp4
+          T full8MB retry/m8.mp4
+          T full12MB retry/m12.mp4
+          T first40s /tmp/s40.mp4
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
