@@ -19,19 +19,20 @@ jobs:
           for p in $(git ls-tree --name-only FETCH_HEAD | grep video.mp4.); do git show FETCH_HEAD:$p; done > /tmp/v.mp4
           ls -l /tmp/v.mp4
           F="ffmpeg -loglevel error -y"
-          $F -i /tmp/v.mp4 -ss 20 -c copy -movflags +faststart /tmp/a.mp4
-          $F -i /tmp/v.mp4 -t 40 -c copy -movflags +faststart /tmp/b.mp4
-          $F -i /tmp/v.mp4 -c copy -movflags +faststart /tmp/c.mp4
-          $F -i /tmp/v.mp4 -c:v libx264 -preset veryfast -b:v 5M -c:a copy -movflags +faststart /tmp/d.mp4
-          $F -i /tmp/v.mp4 -r 30 -c:v libx264 -preset veryfast -b:v 5M -c:a copy -movflags +faststart /tmp/e.mp4
-          $F -i /tmp/v.mp4 -vf scale=720:1280 -c:v libx264 -preset veryfast -b:v 2500k -c:a copy -movflags +faststart /tmp/f.mp4
-          $F -i /tmp/v.mp4 -c:v libx264 -preset veryfast -b:v 5M -g 60 -bf 2 -c:a copy -movflags +faststart /tmp/g.mp4
+          X="-c:v libx264 -preset veryfast -c:a copy -movflags +faststart"
+          $F -i /tmp/v.mp4 $X -b:v 5M /tmp/a.mp4
+          $F -i /tmp/v.mp4 $X -b:v 5M -g 60 /tmp/b.mp4
+          $F -i /tmp/v.mp4 $X -b:v 5M -g 120 /tmp/c.mp4
+          $F -i /tmp/v.mp4 $X -b:v 5M -g 180 /tmp/d.mp4
+          $F -i /tmp/v.mp4 $X -b:v 2500k /tmp/e.mp4
+          $F -i /tmp/v.mp4 $X -b:v 5M -bf 2 /tmp/f.mp4
+          $F -i /tmp/v.mp4 $X -b:v 10M -g 60 /tmp/g.mp4
           ls -l /tmp/*.mp4
           t() { echo "== $1"; shift; python3 scripts/upload_reel.py "$@" 2>&1 | tail -3 || true; sleep 5; }
-          t "1 real 20s-54s copy" /tmp/a.mp4
-          t "2 real 0-40s copy" /tmp/b.mp4
-          t "3 real full, remux only" /tmp/c.mp4
-          t "4 real full, re-encode 1080p 29.97fps" /tmp/d.mp4
-          t "5 real full, re-encode 1080p 30fps" /tmp/e.mp4
-          t "6 real full, re-encode 720p 29.97fps" /tmp/f.mp4
-          t "7 real full, re-encode 1080p 29.97fps keyframe every 2s" /tmp/g.mp4
+          t "1 1080p default keyframes (repeat of failed test)" /tmp/a.mp4
+          t "2 1080p keyframe every 2s" /tmp/b.mp4
+          t "3 1080p keyframe every 4s" /tmp/c.mp4
+          t "4 1080p keyframe every 6s" /tmp/d.mp4
+          t "5 1080p default keyframes, half bitrate" /tmp/e.mp4
+          t "6 1080p default keyframes, bf 2" /tmp/f.mp4
+          t "7 1080p keyframe every 2s, 10Mbps (70MB)" /tmp/g.mp4
