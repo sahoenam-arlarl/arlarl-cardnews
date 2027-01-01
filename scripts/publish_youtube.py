@@ -20,6 +20,8 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
         try:
             info = json.loads((d / "uploaded.json").read_text()); m = json.loads(meta_file.read_text()); branch = f"yt/{d.name}"
             if not info.get("instagram"):
+                if run("git", "ls-remote", "origin", f"refs/heads/{branch}-reel").strip():
+                    branch += "-reel"  # a smaller copy made for Instagram
                 run("git", "fetch", "--depth", "1", "origin", branch)
                 h = hashlib.sha256()
                 with open("/tmp/reel.mp4", "wb") as out:
@@ -37,7 +39,7 @@ for meta_file in sorted(Path("youtube").glob("*/meta.json")):
                 if got or re.search(r"(CONTAINER|UPLOAD|STATUS) FAIL", r.stderr): mark.unlink()
                 if not got: raise RuntimeError("릴스 재시도 실패: " + r.stderr.strip()[-200:])
                 info["instagram"] = got[1]; (d / "uploaded.json").write_text(json.dumps(info))
-                subprocess.run(["git", "push", "origin", "--delete", branch], capture_output=True)
+                subprocess.run(["git", "push", "origin", "--delete", branch, f"yt/{d.name}"], capture_output=True)
                 print(send(f"✅ [알알] 릴스 업로드 완료\n{m['title']}\n{got[1]}") or "Telegram message sent")
         except Exception as x:
             failed = True
