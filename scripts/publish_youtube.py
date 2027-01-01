@@ -14,6 +14,36 @@ run = lambda *c: subprocess.run(c, check=True, capture_output=True, text=True).s
 failed = False
 for meta_file in sorted(Path("youtube").glob("*/meta.json")):
     d = meta_file.parent
+    if (d / "uploaded.json").exists() and (d / "retry-reel.txt").exists() and not (d / "hold-instagram.txt").exists():
+        # YouTube is done but the Reel failed: one more try with the video now on the branch. The marker is removed first, so it never loops.
+        (d / "retry-reel.txt").unlink()
+        try:
+            info = json.loads((d / "uploaded.json").read_text()); m = json.loads(meta_file.read_text()); branch = f"yt/{d.name}"
+            if not info.get("instagram"):
+                run("git", "fetch", "--depth", "1", "origin", branch)
+                h = hashlib.sha256()
+                with open("/tmp/reel.mp4", "wb") as out:
+                    for p in sorted(p for p in run("git", "ls-tree", "--name-only", "FETCH_HEAD").split() if p.startswith("video.mp4.")):
+                        data = subprocess.run(["git", "show", f"FETCH_HEAD:{p}"], check=True, capture_output=True).stdout
+                        out.write(data); h.update(data)
+                if h.hexdigest() != run("git", "show", "FETCH_HEAD:video.sha256").split()[0]:
+                    raise RuntimeError("video parts do not match the checksum; nothing uploaded")
+                mark = d / "hold-instagram.txt"
+                mark.write_text("Reel upload started. Check Instagram before removing this file.\n")
+                r = subprocess.run([sys.executable, "scripts/upload_reel.py", "/tmp/reel.mp4", "--caption-file", str(d / "instagram.txt"),
+                                    "--cover-ms", str(m.get("cover_ms", 1800)), "--publish"], capture_output=True, text=True)
+                print(r.stdout, r.stderr[-500:])
+                got = re.search(r"PUBLISHED (\S+)", r.stdout)
+                if got or re.search(r"(CONTAINER|UPLOAD|STATUS) FAIL", r.stderr): mark.unlink()
+                if not got: raise RuntimeError("릴스 재시도 실패: " + r.stderr.strip()[-200:])
+                info["instagram"] = got[1]; (d / "uploaded.json").write_text(json.dumps(info))
+                subprocess.run(["git", "push", "origin", "--delete", branch], capture_output=True)
+                print(send(f"✅ [알알] 릴스 업로드 완료\n{m['title']}\n{got[1]}") or "Telegram message sent")
+        except Exception as x:
+            failed = True
+            print("FAILED", d.name, x)
+            send(f"⚠️ [알알] 릴스 업로드 실패\n{d.name}\n{str(x)[:200]}")
+        continue
     if (d / "uploaded.json").exists() or (d / "hold.txt").exists():
         continue
     try:
