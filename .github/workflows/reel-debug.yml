@@ -19,18 +19,19 @@ jobs:
           for p in $(git ls-tree --name-only FETCH_HEAD | grep video.mp4.); do git show FETCH_HEAD:$p; done > /tmp/v.mp4
           ls -l /tmp/v.mp4
           F="ffmpeg -loglevel error -y"
-          $F -f lavfi -i testsrc2=s=1080x1920:r=30:d=6 -f lavfi -i sine=f=440:d=6 -af volume=0.1 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -movflags +faststart -shortest /tmp/t.mp4
-          $F -i /tmp/v.mp4 -t 20 -c copy -movflags +faststart /tmp/v20.mp4
-          $F -i /tmp/v.mp4 -an -c:v copy -movflags +faststart /tmp/vmute.mp4
-          $F -i /tmp/v.mp4 -vf scale=720:1280 -r 30 -c:v libx264 -preset veryfast -b:v 2500k -c:a aac -b:a 128k -ar 48000 -movflags +faststart /tmp/v720.mp4
-          $F -f lavfi -i testsrc2=s=1080x1920:r=30:d=54 -f lavfi -i sine=f=440:d=54 -af volume=0.1 -c:v libx264 -preset veryfast -b:v 5M -minrate 5M -maxrate 5M -bufsize 5M -x264-params nal-hrd=cbr -pix_fmt yuv420p -c:a aac -ar 48000 -movflags +faststart -shortest /tmp/t54.mp4
+          $F -i /tmp/v.mp4 -ss 20 -c copy -movflags +faststart /tmp/a.mp4
+          $F -i /tmp/v.mp4 -t 40 -c copy -movflags +faststart /tmp/b.mp4
+          $F -i /tmp/v.mp4 -c copy -movflags +faststart /tmp/c.mp4
+          $F -i /tmp/v.mp4 -c:v libx264 -preset veryfast -b:v 5M -c:a copy -movflags +faststart /tmp/d.mp4
+          $F -i /tmp/v.mp4 -r 30 -c:v libx264 -preset veryfast -b:v 5M -c:a copy -movflags +faststart /tmp/e.mp4
+          $F -i /tmp/v.mp4 -vf scale=720:1280 -c:v libx264 -preset veryfast -b:v 2500k -c:a copy -movflags +faststart /tmp/f.mp4
+          $F -i /tmp/v.mp4 -c:v libx264 -preset veryfast -b:v 5M -g 60 -bf 2 -c:a copy -movflags +faststart /tmp/g.mp4
           ls -l /tmp/*.mp4
-          C=youtube/2027-01-01-johnnie-walker-blue-gold/instagram.txt
           t() { echo "== $1"; shift; python3 scripts/upload_reel.py "$@" 2>&1 | tail -3 || true; sleep 5; }
-          t "C baseline: 6s test clip, no caption" /tmp/t.mp4
-          t "B 6s test clip + caption" /tmp/t.mp4 --caption-file $C --cover-ms 1800
-          t "A real video 54s 37MB, no caption" /tmp/v.mp4
-          t "E synthetic 54s ~35MB, no caption" /tmp/t54.mp4
-          t "D real video first 20s, no caption" /tmp/v20.mp4
-          t "G real video 720p re-encode, no caption" /tmp/v720.mp4
-          t "H real video without audio, no caption" /tmp/vmute.mp4
+          t "1 real 20s-54s copy" /tmp/a.mp4
+          t "2 real 0-40s copy" /tmp/b.mp4
+          t "3 real full, remux only" /tmp/c.mp4
+          t "4 real full, re-encode 1080p 29.97fps" /tmp/d.mp4
+          t "5 real full, re-encode 1080p 30fps" /tmp/e.mp4
+          t "6 real full, re-encode 720p 29.97fps" /tmp/f.mp4
+          t "7 real full, re-encode 1080p 29.97fps keyframe every 2s" /tmp/g.mp4
